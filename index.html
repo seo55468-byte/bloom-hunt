@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bloom Hunt</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Noto+Serif+KR:wght@500;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<style>
+/* VOICE: 조용하고 정확한 시세표, 한 문장 판정과 숫자만
+   IDEA: 경매장 시세 게시판 — 흑백 인쇄된 가격표와 꽃 이름 인덱스
+   PICTURE: 큰 판정 단어와 세 가지 기준 막대(지난 3개월, 작년 이맘때, 다른 공판장)
+   COLOUR and TYPE: 순백 바탕과 먹색 잉크 두 색만, 회색 단계로 위계 / Noto Serif KR 제목 + IBM Plex Sans KR 본문·숫자
+   LAYOUT: 넓은 여백, 가는 선으로 나눈 그리드, 왼쪽 판정·오른쪽 근거, 아래 싼 꽃·비싼 꽃 목록 */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0c0c0c);--ink:light-dark(#0c0c0c,#f4f4f2);--muted:light-dark(#6b6b6b,#9a9a98);--line:light-dark(#0c0c0c,#f4f4f2);
+ --rule:light-dark(#e3e3e1,#2a2a2a);--fill:light-dark(#f4f4f3,#161616);--bar:light-dark(#cfcfcd,#3a3a3a);
+ --fd:"Noto Serif KR","Apple SD Gothic Neo",serif;--fb:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--fb);word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom,0px);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-right,0px))}
+header{padding-top:calc(28px + env(safe-area-inset-top,0px));padding-bottom:28px;border-bottom:1px solid var(--line);margin-bottom:0}
+.brand{font-family:var(--fd);font-weight:700;font-size:17px;letter-spacing:.02em;padding-bottom:28px}.brand i{display:none}
+h1,h2,h3{font-family:var(--fd);font-weight:700;margin:0;text-wrap:balance;line-height:1.15;letter-spacing:-.01em}
+h1{font-size:clamp(32px,5.4vw,52px);margin:0 0 14px;max-width:16em}h1 em{font-style:normal;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+h2{font-size:clamp(22px,3vw,28px);margin:64px 0 18px;padding-top:18px;border-top:1px solid var(--line)}
+h3{font-size:18px;font-family:var(--fb);font-weight:600;letter-spacing:0}
+p{margin:0 0 10px}.muted{color:var(--muted)}.small{font-size:14px}
+.search{display:flex;gap:12px;align-items:center}
+.search label{color:var(--muted)}
+.search input{font:inherit;font-size:16px;min-height:44px;width:min(320px,100%);padding:8px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 32px}
+.chips button{font:inherit;font-size:15px;min-height:40px;padding:6px 14px;border:1px solid var(--rule);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+.chips button:hover{border-color:var(--line)}
+.chips button b{display:none}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.card{background:var(--bg);border:1px solid var(--rule);border-radius:4px;padding:clamp(18px,3vw,28px)}
+.verdict{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:0;padding:0;border:1px solid var(--line)}
+.verdict>div{padding:clamp(20px,3vw,32px)}
+.verdict>div+div{border-left:1px solid var(--rule)}
+.fname{font-family:var(--fb);font-size:15px;color:var(--muted);display:flex;gap:10px;align-items:baseline}
+.fname::first-line{color:var(--ink)}
+.tagbig{display:block;font-family:var(--fd);font-weight:700;font-size:clamp(54px,9vw,96px);line-height:1;margin:14px 0 18px;letter-spacing:-.03em}
+.t-hi{color:var(--ink)}.t-mid{color:var(--ink)}.t-lo{color:var(--ink)}.t-na{color:var(--muted)}
+.t-hi::after,.t-lo::after,.t-mid::after{font-family:var(--fb);font-size:.22em;font-weight:500;letter-spacing:0;margin-left:.6em;vertical-align:.9em;padding:.25em .7em;border:1px solid var(--line);border-radius:999px}
+.t-hi::after{content:"▲ 평소보다 높음";background:var(--ink);color:var(--bg)}
+.t-lo::after{content:"▼ 평소보다 낮음"}
+.t-mid::after{content:"— 평소 수준"}
+.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:22px;border-top:1px solid var(--line)}
+.prices div{padding:12px 12px 4px 0}
+.prices div+div{padding-left:12px;border-left:1px solid var(--rule)}
+.prices span{display:block;font-size:12.5px;color:var(--muted)}
+.prices b{font-weight:600;font-size:clamp(18px,2.2vw,22px);white-space:nowrap;font-variant-numeric:tabular-nums}
+.signals{display:grid;gap:26px}
+.sig h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap;font-weight:500;font-size:15px;color:var(--muted)}
+.pct{font-family:var(--fd);font-size:24px;font-weight:700;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.up::before{content:"▲ ";font-size:.6em}.down::before{content:"▼ ";font-size:.6em}
+.bars{display:grid;gap:7px;margin-top:10px}
+.bar{display:grid;grid-template-columns:6.5em minmax(0,1fr) 6.5em;gap:10px;align-items:center;font-size:13.5px}
+.bar .tr{height:6px;background:var(--fill)}
+.bar .fl{height:100%;background:var(--bar)}
+.bar.me .fl{background:var(--ink)}
+.bar.me span{font-weight:600}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{border-top:1px solid var(--rule);padding-top:14px;font-size:14px;color:var(--muted);margin-top:22px;max-width:60em}
+.note b{color:var(--ink);font-weight:600}
+.subs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.subs button{font:inherit;font-size:14px;min-height:36px;padding:3px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer}
+.subs button:hover{background:var(--ink);color:var(--bg)}
+.lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.lists .card{border:0;padding:0}
+.lists h3{font-family:var(--fd);font-weight:700;font-size:20px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.lists ol{list-style:none;padding:0;margin:0;counter-reset:n}
+.lists li{counter-increment:n}
+.lists li button{width:100%;display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:8px;align-items:baseline;font:inherit;text-align:left;cursor:pointer;background:none;color:var(--ink);border:0;border-bottom:1px solid var(--rule);padding:12px 0;min-height:44px}
+.lists li button::before{content:counter(n,decimal-leading-zero);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.lists li button:hover b{text-decoration:underline;text-underline-offset:4px}
+.lists li b{font-weight:500;font-size:16px}
+.lists li span{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px;color:var(--muted)}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--rule)}
+.how .card{border:0;border-radius:0;padding:18px 20px 18px 0}
+.how .card+.card{padding-left:20px;border-left:1px solid var(--rule)}
+.how .k{display:block;font-size:12.5px;color:var(--muted);margin-bottom:4px;background:none!important}
+.how h3{margin-bottom:6px}
+footer{margin-top:56px;padding-block:22px 40px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+footer a{color:var(--ink)}
+@media(max-width:820px){.verdict,.lists,.how{grid-template-columns:1fr}.verdict>div+div{border-left:0;border-top:1px solid var(--rule)}.how .card+.card{padding-left:0;border-left:0;border-top:1px solid var(--rule)}.lists{gap:28px}}
+@media(max-width:600px){.prices{grid-template-columns:1fr 1fr}.prices div:last-child{grid-column:1/-1;padding-left:0;border-left:0;border-top:1px solid var(--rule)}.bar{grid-template-columns:5em minmax(0,1fr) 5.8em;font-size:13px}.t-hi::after,.t-lo::after,.t-mid::after{display:block;width:max-content;margin:.6em 0 0;font-size:13px;vertical-align:0}}
+@media(prefers-reduced-motion:no-preference){.tagbig{animation:fade .4s ease}@keyframes fade{from{opacity:0;transform:translateY(6px)}}}
+
+.topline{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;padding-bottom:28px}
+.topline .brand{padding:0;display:flex;align-items:center;gap:8px;font-family:var(--fb);font-weight:700;letter-spacing:-.01em}
+.brand .mark{width:36px;height:36px;flex:none;display:block}
+.tabs{display:flex;gap:22px}
+.tabs a{color:var(--muted);text-decoration:none;font-size:15px;padding:6px 0;border-bottom:1px solid transparent}
+.tabs a.on{color:var(--ink);border-color:var(--ink);font-weight:600}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.rb{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:start}
+.lab{font-size:14px;font-weight:600;margin:0 0 10px}
+.builder .chips{margin:0 0 28px}
+.addrow{display:flex;gap:8px;margin-bottom:14px}
+.addrow select{font:inherit;font-size:16px;min-height:44px;flex:1;max-width:340px;padding:8px 10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
+.btn{font:inherit;font-size:15px;min-height:44px;padding:8px 18px;border:1px solid var(--ink);border-radius:4px;background:var(--ink);color:var(--bg);cursor:pointer}
+.btn.ghost{background:var(--bg);color:var(--ink)}
+.items{list-style:none;margin:0 0 10px;padding:0;border-top:1px solid var(--line)}
+.items li{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule)}
+.items .nm b{font-weight:600}.items .nm span{display:block;font-size:12.5px;color:var(--muted)}
+.step{display:flex;align-items:center;border:1px solid var(--rule);border-radius:4px}
+.step button{font:inherit;width:36px;height:36px;border:0;background:none;color:var(--ink);cursor:pointer;font-size:18px}
+.step output{min-width:3.2em;text-align:center;font-variant-numeric:tabular-nums;font-size:14px}
+.items .pr{font-variant-numeric:tabular-nums;white-space:nowrap;min-width:6em;text-align:right}
+.items .x{border:0;background:none;color:var(--muted);cursor:pointer;font-size:13px;min-height:36px;text-decoration:underline}
+.empty{color:var(--muted);font-size:14px;padding:14px 0}
+.hintline{font-size:14px;color:var(--muted);margin:0 0 28px;min-height:1.4em}
+.extras{display:grid;gap:0;border-top:1px solid var(--line)}
+.extras label{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.extras input[type=checkbox]{width:18px;height:18px;accent-color:var(--ink)}
+.extras input[type=number]{font:inherit;font-size:16px;width:7.5em;text-align:right;padding:6px 8px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink)}
+.rcol{position:sticky;top:20px}
+.receipt{font-family:"IBM Plex Mono","IBM Plex Sans KR",monospace;font-size:13.5px;line-height:1.55;background:light-dark(#fbfbfa,#141414);color:var(--ink);padding:26px 22px 34px;border:1px solid var(--rule);
+  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 10px repeat-x;
+  mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/14px 10px repeat-x}
+.receipt .c{text-align:center}
+.receipt .title{font-family:var(--fd);font-weight:700;font-size:22px;letter-spacing:.04em;margin:0}
+.receipt .dash{border-top:1px dashed var(--muted);margin:12px 0}
+.receipt .ln{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+.receipt .ln span:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.receipt .sub{color:var(--muted);font-size:12px;padding-left:1em}
+.receipt .tot{font-size:18px;font-weight:600}
+.receipt .tiny{font-size:11.5px;color:var(--muted)}
+.receipt .code{letter-spacing:.3em;font-size:12px}
+.sharebox{width:100%;margin-top:8px;font:13px/1.5 "IBM Plex Mono",monospace;padding:10px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink)}
+.share{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+@media(max-width:860px){.rb{grid-template-columns:1fr;gap:32px}.rcol{position:static}}
+@media(max-width:600px){.items li{grid-template-columns:minmax(0,1fr) auto;row-gap:6px}.items .pr{text-align:left}}
+
+[hidden]{display:none!important}
+main.wrap{padding-top:28px}
+.btn{white-space:nowrap}
+.mtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.seg button{font:inherit;font-size:14.5px;min-height:40px;padding:6px 16px;border:0;background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.mgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:32px;align-items:start}
+.floor{border:1px solid var(--line);padding:16px;display:grid;gap:14px;background:var(--bg)}
+.zone h4{margin:0 0 6px;font-size:13px;font-weight:600;display:flex;justify-content:space-between}
+.zone h4 span{font-weight:400;color:var(--muted)}
+.stalls{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+.stall{position:relative;aspect-ratio:1/0.82;min-height:34px;border:1px solid var(--rule);background:var(--fill);color:var(--ink);font:500 11px/1.1 var(--fb);cursor:pointer;padding:2px;overflow:hidden;text-overflow:ellipsis;border-radius:2px}
+.stall:hover{border-color:var(--line)}
+.stall.has{background:var(--bg);border-color:var(--line);font-weight:600}
+.stall.fav::after{content:"★";position:absolute;top:1px;right:3px;font-size:10px}
+.stall.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stall.hit{outline:2px solid var(--ink);outline-offset:1px}
+.aisle{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted)}
+.aisle::before,.aisle::after{content:"";flex:1;border-top:1px dashed var(--rule)}
+.entry{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
+.panel{position:sticky;top:20px;border:1px solid var(--line)}
+.panel h3{font-family:var(--fd);font-size:22px;margin-bottom:2px}
+.panel .rename{display:flex;gap:6px;margin:10px 0 14px}
+.panel input,.panel select,.panel textarea{font:inherit;font-size:16px;width:100%;padding:8px 10px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink)}
+.panel form{display:grid;gap:10px;border-top:1px solid var(--rule);padding-top:14px;margin-top:6px}
+.panel .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.conds{display:flex;flex-wrap:wrap;gap:6px}
+.conds label{display:inline-flex;align-items:center;gap:4px;font-size:13.5px;border:1px solid var(--rule);border-radius:999px;padding:4px 10px;cursor:pointer;min-height:34px}
+.conds input{width:auto;accent-color:var(--ink)}
+.mlist{list-style:none;padding:0;margin:12px 0 0}
+.mlist li{border-top:1px solid var(--rule);padding:10px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
+.mlist .p{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.mlist .meta{grid-column:1/-1;font-size:13px;color:var(--muted)}
+.mlist .acts{grid-column:1/-1;display:flex;gap:12px}
+.linkbtn{font:inherit;font-size:13px;border:0;background:none;color:var(--ink);text-decoration:underline;cursor:pointer;padding:4px 0;min-height:32px}
+.group{margin-bottom:28px}
+.group h3{font-family:var(--fd);font-size:20px;padding-bottom:8px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.group h3 span{font-family:var(--fb);font-size:13px;font-weight:400;color:var(--muted)}
+.best{font-size:11.5px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin-left:6px;font-weight:500}
+@media(max-width:860px){.mgrid{grid-template-columns:1fr}.panel{position:static}}
+@media(max-width:420px){.stalls{gap:3px}.stall{font-size:9.5px}.floor{padding:10px}}
+
+.phead{margin:0 0 16px}.phead h2{margin:0 0 4px}
+#v-check{padding-top:8px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0;border-top:1px solid var(--line);margin-bottom:28px}
+.fcard{padding:18px 18px 14px 0;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:6px}
+.fgrid .fcard:not(:first-child){padding-left:0}
+.ft{display:flex;align-items:center;gap:8px}.ft b{font-family:var(--fd);font-size:20px}
+.sw{width:12px;height:12px;border-radius:50%;border:1px solid var(--line);flex:none}
+.fp{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.fcard p{margin:0;flex:1}.fcard .linkbtn{align-self:flex-start}
+.small-grid .fp{font-size:17px}.small-grid .ft b{font-size:17px}
+
+
+.intro{position:relative;margin-inline:calc(50% - 50vw);margin-bottom:44px;border-block:1px solid var(--line);overflow:hidden;background:#fff;color:#0c0c0c;min-height:clamp(520px,74vh,780px);display:flex;align-items:center}
+.intro .bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 50%}
+.intro::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.92) 30%,rgba(255,255,255,.55) 46%,rgba(255,255,255,0) 62%)}
+.intro-in{position:relative;z-index:2;width:100%;max-width:1120px;margin:0 auto;padding:clamp(36px,6vw,72px) max(20px,env(safe-area-inset-left,0px))}
+.intro-copy{max-width:520px}
+.intro-h{border:0;padding-top:0;font-size:clamp(40px,6.2vw,76px);line-height:1.06;letter-spacing:-.025em;margin:0 0 20px;color:#0c0c0c}
+.intro-p{font-size:clamp(16px,1.6vw,18px);max-width:28em;margin:0 0 28px;color:#0c0c0c}
+.intro-cta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.intro .btn{background:#0c0c0c;color:#fff;border-color:#0c0c0c}.intro .btn.ghost{background:rgba(255,255,255,.7);color:#0c0c0c}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}.btn.ghost{background:transparent;color:var(--ink)}
+.intro .advsound{font-size:14px;color:#0c0c0c}
+.intro .mv{display:none}
+@media(max-width:760px){.intro{display:block;min-height:0}.intro .bgv,.intro::before{display:none}.intro .mv{display:block;width:100%;aspect-ratio:9/16;max-height:78vh;object-fit:contain;background:#fff;border-top:1px solid #0c0c0c}}
+
+.mkts{margin-bottom:16px;flex-wrap:wrap}
+.stalls{grid-template-columns:repeat(var(--cols,8),minmax(0,1fr))}
+.photoin input{font-size:14px;padding:6px}
+.phprev img{display:block;max-width:120px;max-height:120px;border:1px solid var(--rule);border-radius:4px;margin-top:6px}
+.mlist li{grid-template-columns:56px minmax(0,1fr) auto}
+.mlist li>.thumb{grid-row:1/4;width:56px;height:56px;padding:0;border:1px solid var(--rule);border-radius:6px;overflow:hidden;background:var(--fill);cursor:pointer;display:grid;place-items:center;font:600 18px var(--fd);color:var(--muted)}
+.mlist li>.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.mlist li>.thumb.none{cursor:default}
+.mlist .meta,.mlist .acts{grid-column:2/-1}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,10,10,.82);display:grid;place-items:center;padding:24px}
+.lb[hidden]{display:none!important}
+.lb figure{margin:0;max-width:min(92vw,900px);display:grid;gap:10px;justify-items:center}
+.lb img{max-width:100%;max-height:78vh;border-radius:8px;background:#fff}
+.lbcap{color:#fff;font-size:15px;text-align:center}
+.lbx{position:fixed;top:14px;right:14px;font:inherit;font-size:14px;min-height:40px;padding:6px 14px;border:1px solid #fff;border-radius:999px;background:rgba(0,0,0,.4);color:#fff;cursor:pointer}
+
+.fsearch{border:1px solid var(--line);padding:clamp(18px,3vw,28px);margin:8px 0 56px}
+.fsearch h2{margin:0 0 6px;padding:0;border:0}
+.fsearch .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.fsearch input{font:inherit;font-size:16px;min-height:44px;flex:1;min-width:200px;padding:8px 10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
+.chips.sm{margin:12px 0 0}.chips.sm button{font-size:14px;min-height:36px;padding:4px 12px}
+.fres{margin-top:20px}.fres:empty{display:none}
+.fres .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border-top:1px solid var(--rule);margin:12px 0}
+.fres .kv div{padding:10px 12px 6px 0}
+.fres .kv span{display:block;font-size:12.5px;color:var(--muted)}
+.fres .kv b{font-weight:600;font-size:18px;font-variant-numeric:tabular-nums}
+.mchart{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;height:96px;margin:16px 0 6px;max-width:520px}
+.mc{display:grid;grid-template-rows:1fr auto;height:100%;text-align:center}
+.mc b{display:flex;align-items:flex-end;border-bottom:1px solid var(--rule)}
+.mc b i{display:block;width:100%;background:var(--bar)}
+.mc.now b i{background:var(--ink)}
+.mc span{font-size:11px;color:var(--muted);margin-top:3px;font-variant-numeric:tabular-nums}
+.mc.now span{color:var(--ink);font-weight:600}
+#seasonMore{margin:-12px 0 28px}#seasonMore button{font:inherit;font-size:14px;border:0;background:none;color:var(--ink);text-decoration:underline;cursor:pointer;padding:2px 4px;min-height:32px}
+
+.introx{position:absolute;top:14px;right:max(14px,env(safe-area-inset-right,0px));z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid #0c0c0c;background:rgba(255,255,255,.9);color:#0c0c0c;font-size:18px;line-height:1;cursor:pointer}
+.introx:hover{background:#0c0c0c;color:#fff}
+#introBack{display:block;margin:-20px 0 14px;font-size:13.5px}#introBack[hidden]{display:none}
+
+.fnm{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:zoom-in;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--rule)}
+.fnm:hover{text-decoration-color:currentColor}
+.fth{float:right;width:110px;height:110px;margin:0 0 10px 16px;padding:0;border:1px solid var(--rule);border-radius:8px;overflow:hidden;cursor:zoom-in;background:var(--fill)}
+.fth img{width:100%;height:100%;object-fit:cover;display:block}
+.fres::after{content:"";display:block;clear:both}
+.mlist li>.thumb.stock{opacity:.85}
+@media(max-width:600px){.fth{width:84px;height:84px}}
+
+.stall.has{background:light-dark(#fde7ef,#3a1a26);border:2px solid #ec5f8e;color:var(--ink)}
+.stall.has.sel{background:var(--ink);border-color:#ec5f8e;color:var(--bg);box-shadow:0 0 0 2px #ec5f8e}
+.rate{display:flex;align-items:center;gap:2px;flex-wrap:wrap;margin:4px 0 8px}
+.rate label{cursor:pointer;width:36px;height:36px;display:grid;place-items:center;border-radius:50%}
+.rate label:has(input:focus-visible){outline:2px solid var(--ink)}
+.rate i,.rv i{display:block;color:var(--rule)}
+.rate i{width:28px;height:28px}.rate i svg,.rv i svg{width:100%;height:100%;fill:currentColor}
+.rate label.on i{color:#ec5f8e}
+.rate i svg .c,.rv i svg .c{fill:#fff}
+.rate label.on i svg .c,.rv i.on svg .c{fill:#f7c8d7}
+#rt-t{margin-left:8px}
+.rv{display:inline-flex;gap:1px;vertical-align:-2px}.rv i{width:15px;height:15px}.rv i.on{color:#ec5f8e}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="topline"><div class="brand"><img class="mark" alt="" src="data:image/webp;base64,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"><span>Bloom Hunt</span></div>
+  <nav class="tabs" aria-label="메뉴"><a href="#find" id="t-check">꽃 찾기</a><a href="#combo" id="t-receipt">꽃 영수증</a><a href="#memo" id="t-memo">시장 메모</a></nav></div>
+  <section class="intro" id="intro" aria-label="Bloom Hunt 소개">
+    <button type="button" class="introx" id="introX" aria-label="소개 영상 닫기">✕</button>
+    <video class="bgv" id="advWide" src="ad-wide.mp4" poster="ad-wide-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+    <div class="intro-in">
+      <div class="intro-copy">
+        <h2 class="intro-h">꽃시장,<br>장보듯 가볍게</h2>
+        <p class="intro-p">가기 전엔 예산 영수증을 뽑고, 지금 싸고 제철인 꽃을 고르고, 시장에서 마음에 든 가게는 지도에 남겨두세요.</p>
+        <div class="intro-cta"><a class="btn" href="#fsearch">꽃 시세 찾기</a><a class="btn ghost" href="#combo">꽃 영수증 만들기</a></div>
+        <button type="button" id="advSound" class="linkbtn advsound" aria-pressed="false">▶ 소리 켜고 처음부터 보기</button>
+      </div>
+    </div>
+    <video class="mv" id="adv" src="ad.mp4" poster="ad-poster.jpg" muted loop playsinline preload="metadata" aria-label="Bloom Hunt 15초 소개 영상"></video>
+  </section>
+  <div id="h-receipt"><h1>꽃 조합을 고르면 <em>예산 영수증</em>이 나와요</h1>
+  <p class="muted">꽃다발로 선물할 꽃이든 집 화병에 꽂을 꽃이든, 꽃시장 가기 전에 무엇을 몇 단 살지, 얼마쯤 들지 미리 정해두세요. 영수증은 링크로 친구에게 보낼 수 있어요.</p></div>
+  <div id="h-memo" hidden><h1>마음에 든 꽃, <em>어느 가게</em>였더라</h1>
+  <p class="muted">고속터미널, 양재, 남대문, 종로 꽃시장을 돌면서 가게마다 꽃 · 가격 · 상태 · 사진을 남겨두세요. 다 돌고 나면 꽃별로 모아서 비교하고, 지도에서 그 가게를 바로 찾을 수 있어요.</p></div>
+  <div id="h-check" hidden><button type="button" class="linkbtn" id="introBack" hidden>▶ 소개 영상 다시 보기</button><h1>찾는 꽃이 <em>지금 얼마</em>인지부터</h1>
+  <p class="muted">꽃 이름으로 시세를 찾고, 이번 달 제철인 꽃과 평소보다 싼 꽃을 확인하세요. 꽃 이름을 누르면 사진이 떠요. <span id="asof"></span></p></div>
+</header>
+
+<main class="wrap">
+<section id="v-receipt">
+  <div class="rb">
+    <div class="builder">
+      <h3 class="lab">어디에 쓸 꽃이에요?</h3>
+      <div class="seg" role="group" aria-label="용도" style="margin-bottom:28px"><button type="button" id="u-b" aria-pressed="true">꽃다발 · 선물</button><button type="button" id="u-v" aria-pressed="false">화병 · 집에 두기</button></div>
+      <h3 class="lab">추천 조합으로 시작하기</h3>
+      <div class="chips" id="presets"></div>
+      <h3 class="lab">꽃 추가하기</h3>
+      <div class="addrow"><label for="addf" class="sr">꽃</label><select id="addf"></select><button type="button" class="btn" id="addb">담기</button></div>
+      <ul class="items" id="items"></ul>
+      <p class="hintline" id="balance"></p>
+      <h3 class="lab" id="exLab">포장과 부자재 <span class="muted small">금액은 고칠 수 있어요</span></h3>
+      <div class="extras" id="extras"></div>
+    </div>
+    <div class="rcol">
+      <article class="receipt" id="receipt" aria-label="예산 영수증"></article>
+      <div class="share">
+        <button type="button" class="btn" id="saveImg">영수증 이미지 저장</button>
+        <button type="button" class="btn ghost" id="copyText">글로 복사</button>
+        <button type="button" class="linkbtn" id="copyLink">링크 복사</button>
+      </div>
+      <p class="small muted" id="shareMsg" aria-live="polite"></p>
+      <textarea id="shareBox" class="sharebox" rows="6" readonly hidden aria-label="복사할 내용"></textarea>
+    </div>
+  </div>
+</section>
+<section id="v-check" hidden>
+  <div class="fsearch" id="fsearch"><h2>꽃 시세 찾기</h2><p class="small muted" style="margin:0">양재 경매에 나오는 꽃 200여 종을 찾을 수 있어요. 주요 20종은 최근 2주 시세를, 나머지는 작년 같은 달 경매 평균과 1년 가격 흐름을 보여줘요.</p>
+    <div class="row"><label for="fq" class="sr">꽃 이름</label><input id="fq" type="search" list="fq-dl" placeholder="예: 작약, 왁스플라워, 리시안셔스" autocomplete="off"><datalist id="fq-dl"></datalist><button type="button" class="btn" id="fqb">찾기</button></div>
+    <div class="chips sm" id="fqPop"></div>
+    <div class="fres" id="fres" aria-live="polite"></div></div>
+  <div class="phead"><h2 id="seasonTitle">이번 달 제철 꽃</h2><p class="small muted">국내에서 많이 출하되는 시기 기준이에요. 장미·안개꽃처럼 사계절 나오는 꽃은 뺐어요.</p></div>
+  <div class="fgrid" id="seasonNow"></div>
+  <p class="small muted" id="seasonMore"></p>
+  <div class="phead"><h3 class="lab" id="seasonNextTitle">다음 달부터 제철</h3></div>
+  <div class="fgrid small-grid" id="seasonNext"></div>
+
+  <div class="phead" style="margin-top:56px"><h2>지금 싼 꽃</h2><p class="small muted">최근 2주 경매가를 지난 3개월, 작년 이맘때와 비교해서 평소보다 10% 넘게 싼 꽃이에요.</p></div>
+  <div class="fgrid" id="cheapNow"></div>
+  <p class="small muted" id="dearNow" style="margin-top:18px"></p>
+  <p class="small muted" id="pickMsg" aria-live="polite"></p>
+
+  <p class="note">꽃시장 예상가는 양재 화훼공판장 경매 평균가에 중도매 마진을 더해 1.3배로 잡은 추정값이에요. 가게와 날짜, 꽃 상태에 따라 달라요. 제철 시기는 일반적인 국내 출하 시기를 기준으로 했어요.</p>
+</section>
+<section id="v-memo" hidden>
+  <div class="mtop">
+    <div class="seg" role="group" aria-label="보기"><button type="button" id="m-map" aria-pressed="true">지도</button><button type="button" id="m-list" aria-pressed="false">찜한 꽃 모아보기</button></div>
+    <p class="small muted" id="syncMsg">메모를 불러오는 중…</p>
+  </div>
+  <div class="seg mkts" id="mkts" role="group" aria-label="꽃시장"><button type="button" data-mkt="goter" aria-pressed="true">고속터미널</button><button type="button" data-mkt="yangjae" aria-pressed="false">양재</button><button type="button" data-mkt="namdaemun" aria-pressed="false">남대문</button><button type="button" data-mkt="jongno" aria-pressed="false">종로</button></div>
+  <div class="mgrid" id="memoMapView">
+    <div>
+      <div class="floor" id="floor" aria-label="고속터미널 꽃도매상가 3층 예시 배치도"></div>
+      <p class="small muted" style="margin-top:10px">가게 칸 배치는 실제와 달라요. 처음 간 날 가게 간판의 이름이나 호수를 칸에 적어두면 그다음부터 내 지도가 돼요. 칸을 눌러 이름을 바꿀 수 있어요.</p>
+    </div>
+    <aside class="panel card" id="stallPanel" aria-live="polite"></aside>
+  </div>
+  <div id="memoListView" hidden>
+    <div class="search" style="margin-bottom:16px"><label for="mq" class="small">꽃 이름</label><input id="mq" type="search" placeholder="예: 장미" autocomplete="off"></div>
+    <div id="memoGroups"></div>
+  </div>
+  <div class="note" id="mktInfo"></div>
+</section>
+</main>
+<div class="lb" id="imgbox" hidden role="dialog" aria-modal="true" aria-label="영수증 이미지"><figure><img id="imgboxImg" alt="Bloom Hunt 예산 영수증 이미지"><figcaption class="lbcap" id="imgboxCap">이미지를 길게 누르거나 오른쪽 클릭해서 저장하세요.</figcaption></figure><button type="button" class="lbx" id="imgboxX" aria-label="닫기">닫기 ✕</button></div>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="꽃 사진"><figure><img alt=""><figcaption class="lbcap"></figcaption></figure><button type="button" class="lbx" aria-label="닫기">닫기 ✕</button></div>
+
+<footer class="wrap">
+  <p>출처: <a href="https://flower.at.or.kr/haa00_new/haa00_new.do" target="_blank" rel="noopener">aT 화훼유통정보시스템 기간별 경매통계</a>, <a href="https://flower.at.or.kr/yfmc/front/stat/aucPrice.do?menuId=23" target="_blank" rel="noopener">양재꽃시장 경매시세</a>. 절화 1단(속) 경매 평균가, 품목별 거래량 가중 평균. 경매가에는 거래 비용이 빠져 있어 실제 구매가와 달라요. 꽃 시세 찾기의 월별 가격은 2025년 1~12월 양재 경매시세를 달마다 조회해 품종별 거래량으로 가중 평균한 값이에요.</p>
+<details class="small muted" style="margin-top:8px"><summary>꽃 사진 출처</summary><p id="photoCredits" style="margin:6px 0 0"></p></details>
+</footer>
+
+<script>
+{
+const DATA={
+  asof:'2026-11-27', recent:'11월 12일 ~ 27일', base:'8월 27일 ~ 11월 27일', lastyear:'2025년 11월 12일 ~ 27일',
+  /* name: [role, color, 양재 최근2주, 양재 3개월, 양재 작년 같은 기간, 양재 거래량(단), {다른 공판장 최근2주}] */
+  flowers:{
+    '장미':['메인','#e0314f',12815,10086,13313,107651,{'부산 엄궁':9296,'부경 강동':10446,'광주 풍암':11187,'김해':7607}],
+    '리시안셔스':['서브','#b9a6e6',11308,10976,16887,39111,{'부산 엄궁':9023,'부경 강동':10477,'광주 풍암':9702,'김해':7142}],
+    '안개꽃':['필러','#f4f1ea',13625,16271,18198,7613,{'부산 엄궁':10972,'부경 강동':13824,'광주 풍암':10521,'김해':12719}],
+    '거베라':['메인','#f5973a',4770,5012,6880,86374,{'부산 엄궁':3840,'부경 강동':3760,'광주 풍암':3972,'김해':3433}],
+    '튤립':['메인','#f07b9b',14315,14122,14652,4304,{}],
+    '라넌큘러스':['메인','#f2795c',13262,13857,15745,7417,{'부경 강동':12744}],
+    '카네이션':['메인','#c41e3a',3681,2947,6165,571,{'부산 엄궁':3148,'부경 강동':4200,'김해':4655}],
+    '수국':['메인','#8fa8dc',6396,5905,6572,728,{}],
+    '유칼립투스':['그린','#8fa89a',4240,4246,4467,16736,{}],
+    '편백':['그린','#2f5a3d',2059,1771,2016,10245,{}],
+    '히페리쿰':['필러','#b3122e',8487,6305,6498,105,{}],
+    '프리지아':['서브','#f2c230',3665,null,3491,6227,{'부산 엄궁':4732,'부경 강동':5373,'김해':4413}],
+    '국화':['메인','#f0d36b',2914,3277,4496,128000,{'부산 엄궁':5345,'부경 강동':3750,'광주 풍암':2599}],
+    '스톡':['서브','#d9a6d9',3035,2476,5904,43123,{'부산 엄궁':2498,'광주 풍암':2767,'김해':3144}],
+    '칼라':['메인','#f3efe6',6564,8021,9373,19308,{'광주 풍암':4370,'김해':8246}],
+    '백합':['메인','#fbf6ee',10330,9334,7604,15724,{}],
+    '해바라기':['메인','#f5c43a',5795,3405,5288,4463,{'부산 엄궁':3178,'부경 강동':2938,'광주 풍암':4523,'김해':3723}],
+    '다알리아':['메인','#c2185b',19692,13381,18374,3181,{'부산 엄궁':15516}],
+    '알스트로메리아':['서브','#f29b6b',6022,6426,7149,2820,{}],
+    '아네모네':['메인','#5b3fa8',11990,12477,12255,370,{}]
+  }
+};
+const MULT=1.3, TH=0.10;
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const pct=x=>x==null?'-':(x>0?'+':'')+Math.round(x*100)+'%';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LBL={hi:['비싸요','t-hi'],mid:['보통','t-mid'],lo:['싸요','t-lo'],na:['판단 보류','t-na']};
+
+const rows=Object.entries(DATA.flowers).map(([name,[role,color,r,b,ly,vol,other]])=>{
+  const s1=b?r/b-1:null, s2=ly?r/ly-1:null;
+  const s=[s1,s2].filter(v=>v!=null);
+  const score=s.length?s.reduce((a,c)=>a+c,0)/s.length:null;
+  const level=score==null?'na':score>TH?'hi':score<-TH?'lo':'mid';
+  const ov=Object.values(other), oavg=ov.length?ov.reduce((a,c)=>a+c,0)/ov.length:null;
+  return {name,role,color,r,b,ly,vol,other,s1,s2,score,level,s3:oavg?r/oavg-1:null,market:Math.round(r*MULT/500)*500};
+});
+const byName=Object.fromEntries(rows.map(x=>[x.name,x]));
+const PHOTO={"장미": {"src": "photos/f00.jpg", "file": "Red rose with black background.jpg", "lic": "CC BY-SA 4.0", "by": "Laitche"}, "리시안셔스": {"src": "photos/f01.jpg", "file": "Lisianthus 2025.jpg", "lic": "CC BY 4.0", "by": "Wasir kasab"}, "안개꽃": {"src": "photos/f02.jpg", "file": "Close-up of baby's breath (Gypsophila paniculata) flowers.jpg", "lic": "CC BY-SA 3.0", "by": "Avenue"}, "거베라": {"src": "photos/f03.jpg", "file": "Unidentified Gerbera.jpg", "lic": "CC BY-SA 4.0", "by": "Dmitry Makeev"}, "튤립": {"src": "photos/f04.jpg", "file": "צבעונים.JPG", "lic": "CC0", "by": "Dina L"}, "라넌큘러스": {"src": "photos/f05.jpg", "file": "Renoncule a FR 2013.jpg", "lic": "CC BY-SA 3.0", "by": "JLPC"}, "카네이션": {"src": "photos/f06.jpg", "file": "W carnation4051.jpg", "lic": "CC BY-SA 3.0", "by": "草花写真館"}, "수국": {"src": "photos/f07.jpg", "file": "Hydrangea macrophylla Su.jpg", "lic": "CC BY-SA 4.0", "by": "Sunita Bhatt"}, "유칼립투스": {"src": "photos/f08.jpg", "file": "Eucalyptus cinerea leaves.jpg", "lic": "CC BY-SA 4.0", "by": "Geoff Derrin"}, "편백": {"src": "photos/f09.jpg", "file": "Chamaecyparis obtusa foliage.JPG", "lic": "CC BY-SA 3.0", "by": "Dalgial"}, "히페리쿰": {"src": "photos/f10.jpg", "file": "Hypericum berries - red - March 3 2021.jpeg", "lic": "CC BY 4.0", "by": "Nesnad"}, "프리지아": {"src": "photos/f11.jpg", "file": "Freesia.jpg", "lic": "CC BY-SA 3.0", "by": "Jeantosti"}, "국화": {"src": "photos/f12.jpg", "file": "Chrysanthemumclose.jpg", "lic": "CC BY-SA 4.0", "by": "WXchaser"}, "스톡": {"src": "photos/f13.jpg", "file": "Matthiola incana6.jpg", "lic": "CC BY-SA 3.0", "by": "KENPEI"}, "칼라": {"src": "photos/f14.jpg", "file": "Zantedeschia aethiopica -1.jpg", "lic": "CC BY-SA 2.5", "by": "Eric Hunt"}, "백합": {"src": "photos/f15.jpg", "file": "Lilium candidum 1.jpg", "lic": "CC BY-SA 3.0", "by": "Stan Shebs"}, "해바라기": {"src": "photos/f16.jpg", "file": "Sunflower sky backdrop.jpg", "lic": "GFDL 1.2", "by": "Fir0002"}, "다알리아": {"src": "photos/f17.jpg", "file": "Dahlia x hybrida.jpg", "lic": "GFDL 1.2", "by": "Muhammad Mahdi Karim"}, "알스트로메리아": {"src": "photos/f18.jpg", "file": "Alstroemeria aurantiaca.jpg", "lic": "CC BY-SA 3.0", "by": "JJ Harrison"}, "아네모네": {"src": "photos/f19.jpg", "file": "Anemone-coronaria-2016-Zachi-Evenor.jpg", "lic": "CC BY 2.0", "by": "Zachi Evenor"}, "왁스플라워": {"src": "photos/f20.jpg", "file": "Chamelaucium uncinatum in flower.JPG", "lic": "CC BY-SA 3.0", "by": "Peripitus"}, "스카비오사": {"src": "photos/f21.jpg", "file": "Scabiosa atropurpurea maritima \"pincushion flowers\".jpg", "lic": "CC BY-SA 4.0", "by": "Rouibi Dhia Eddine Nadjm"}, "델피니움": {"src": "photos/f22.jpg", "file": "Delphinium elatum “Guardian Blue,” Phipps Conservatory, 2015-03-25, 01.jpg", "lic": "CC0", "by": "Cbaile19"}, "작약": {"src": "photos/f23.jpg", "file": "Lactiflora1b.UME.jpg", "lic": "CC BY-SA 3.0", "by": "Ulf Eliasson"}, "스위트피": {"src": "photos/f24.jpg", "file": "Sweet Pea-7.jpg", "lic": "CC BY-SA 3.0", "by": "Aftabbanoori"}, "미모사": {"src": "photos/f25.jpg", "file": "Acacia dealbata-1.jpg", "lic": "CC BY-SA 4.0", "by": "Eugene Zelenko"}, "금어초": {"src": "photos/f26.jpg", "file": "Antirrhinum majus BCBG (02).jpg", "lic": "CC BY-SA 3.0 AU", "by": "Craig Franklin"}, "트위디아": {"src": "photos/f27.jpg", "file": "Oxypetalum caeruleum0.jpg", "lic": "CC BY-SA 3.0", "by": "Kurt Stüber"}, "스타티스": {"src": "photos/f28.jpg", "file": "Limonium sinuatum pastel shades.jpg", "lic": "CC0", "by": "Stickpen"}, "안스리움": {"src": "photos/f29.jpg", "file": "AnthuriumAndraenum.jpg", "lic": "CC BY 2.5", "by": "Fanghong"}};
+const fname=n=>PHOTO[n]?`<button type="button" class="fnm" data-fphoto="${esc(n)}" aria-label="${esc(n)} 사진 보기">${esc(n)}</button>`:esc(n);
+const fthumb=n=>PHOTO[n]?`<button type="button" class="fth" data-fphoto="${esc(n)}" aria-label="${esc(n)} 사진 크게 보기"><img src="${PHOTO[n].src}" alt="" loading="lazy"></button>`:'';
+
+document.getElementById('asof').textContent=`시세는 ${DATA.asof} 기준 최근 2주 경매가예요.`;
+const SEASON={'튤립':[1,2,3,4],'라넌큘러스':[12,1,2,3,4],'아네모네':[12,1,2,3],'프리지아':[1,2,3,4],'스톡':[11,12,1,2,3,4],'수국':[5,6,7],'해바라기':[6,7,8,9],'다알리아':[8,9,10,11],'국화':[9,10,11],'히페리쿰':[9,10,11,12],'편백':[11,12],'카네이션':[4,5]};
+const seasonTxt=n=>{const m=SEASON[n];if(!m)return '사계절';return m.length>2?`${m[0]}~${m[m.length-1]}월`:m.map(x=>x+'월').join(', ');};
+const MON=new Date().getMonth()+1, NEXT=MON%12+1;
+function fcard(x,why){const [lab]=LBL[x.level];
+  return `<article class="fcard"><div class="ft"><span class="sw" style="background:${x.color}"></span><b>${fname(x.name)}</b><span class="muted small">${esc(x.role)}</span></div>
+  <div class="fp">${won(x.market)}<span class="small muted"> / 1단</span></div>
+  <p class="small muted">${why}</p>
+  <button type="button" class="linkbtn" data-addr="${esc(x.name)}">영수증에 담기</button></article>`;}
+function renderPick(){
+  document.getElementById('seasonTitle').textContent=`${MON}월 제철 꽃`;document.getElementById('seasonNextTitle').textContent=`${NEXT}월부터 제철`;
+  const now=rows.filter(x=>SEASON[x.name]&&SEASON[x.name].includes(MON)).sort((a,b)=>(a.score??0)-(b.score??0));
+  const next=rows.filter(x=>SEASON[x.name]&&SEASON[x.name].includes(NEXT)&&!SEASON[x.name].includes(MON));
+  const priceNote=x=>x.level==='lo'?` · 지금 평소보다 ${Math.abs(Math.round(x.score*100))}% 싸요`:x.level==='hi'?` · 지금은 평소보다 ${Math.round(x.score*100)}% 비싸요`:x.level==='mid'?' · 가격은 평소 수준':'';
+  document.getElementById('seasonNow').innerHTML=now.map(x=>fcard(x,`제철 ${seasonTxt(x.name)}${priceNote(x)}${x.vol<1000?' · 거래량이 적어 가게마다 없을 수 있어요':''}`)).join('')||'<p class="muted">이번 달엔 따로 제철인 꽃이 없어요. 사계절 나오는 꽃을 골라보세요.</p>';
+  document.getElementById('seasonNext').innerHTML=next.map(x=>fcard(x,`제철 ${seasonTxt(x.name)}`)).join('')||'<p class="small muted">다음 달에 새로 제철이 되는 꽃은 없어요.</p>';
+  const ok=rows.filter(x=>x.score!=null&&x.vol>=1000);
+  const cheap=ok.filter(x=>x.level==='lo').sort((a,b)=>a.score-b.score);
+  document.getElementById('cheapNow').innerHTML=cheap.map(x=>fcard(x,`평소보다 ${Math.abs(Math.round(x.score*100))}% 싸요 · 작년 이맘때 ${x.ly?won(Math.round(x.ly*MULT/500)*500):'-'}`)).join('')||'<p class="muted">지금은 평소보다 크게 싼 꽃이 없어요.</p>';
+  const dear=ok.filter(x=>x.level==='hi').sort((a,b)=>b.score-a.score).map(x=>x.name);
+  document.getElementById('dearNow').textContent=dear.length?`반대로 지금 평소보다 비싼 꽃은 ${dear.join(', ')}이에요. 꼭 필요한 게 아니라면 위의 꽃으로 바꿔보세요.`:'';
+}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-addr]');if(!a)return;const n=a.dataset.addr;const f=cart.find(c=>c[0]===n);if(f)f[1]=Math.min(20,f[1]+1);else cart.push([n,1]);renderReceiptAll();
+  a.textContent='담았어요 ✓';document.getElementById('pickMsg').textContent=`${n} 1단을 예산 영수증에 담았어요.`;});
+renderPick();
+
+/* ---------- 꽃 시세 찾기 ---------- */
+const SEASONAVG={};
+/* name: [role, color, 제철 달(null=사계절), 설명] */
+const CATALOG={
+ '왁스플라워':['필러','#e7b3c6',[12,1,2,3,4],'작은 별 모양 꽃. 향이 있고 오래가요.'],
+ '스카비오사':['서브','#9b86c9',[4,5,6,7,8,9,10],'동글동글한 꽃. 들꽃 느낌을 낼 때 좋아요.'],
+ '델피니움':['서브','#4a6fd1',[3,4,5,6],'파란색을 내기 좋은 꽃. 길쭉하게 피어요.'],
+ '맨드라미':['서브','#b0163a',[7,8,9,10],'벨벳 같은 질감. 가을 꽃다발에 많이 써요.'],
+ '천일홍':['필러','#c2185b',[7,8,9,10],'말려도 색이 남아 드라이플라워로도 좋아요.'],
+ '크라스페디아':['필러','#f2c230',[5,6,7,8,9],'노란 공 모양이라 골든볼이라고도 불러요.'],
+ '작약':['메인','#f2a7b8',[5,6],'제철이 짧아요. 봉오리로 사면 집에서 피어요.'],
+ '스위트피':['서브','#e8b6d6',[1,2,3,4],'얇은 꽃잎과 달콤한 향. 물을 잘 줘야 해요.'],
+ '미모사':['필러','#f5d33a',[2,3],'노란 솜털 같은 꽃. 제철이 아주 짧아요.'],
+ '아마릴리스':['메인','#c41e3a',[12,1,2,3],'한 줄기에 큰 꽃이 여러 송이 달려요.'],
+ '히아신스':['메인','#7a8fe0',[1,2,3],'향이 진한 봄 구근 꽃.'],
+ '수선화':['메인','#f6d34a',[2,3],'이른 봄 노란 꽃. 다른 꽃과 따로 물올림해야 해요.'],
+ '무스카리':['서브','#4b4fb0',[2,3,4],'작은 포도송이 같은 보라색 꽃.'],
+ '아이리스':['메인','#5b3fa8',[3,4,5],'곧게 뻗은 보라색 꽃.'],
+ '금어초':['서브','#f2a0b0',[1,2,3,4,5],'층층이 피는 꽃. 색이 다양해요.'],
+ '클레마티스':['서브','#8e6bc4',[4,5,6],'덩굴 꽃. 꽃다발에 흐르는 선을 만들어요.'],
+ '글라디올러스':['메인','#f07b5c',[6,7,8,9],'길게 피어 큰 화병에 어울려요.'],
+ '코스모스':['서브','#f0a3c4',[9,10],'가을 들꽃. 꽃잎이 약해서 조심해서 들고 와요.'],
+ '베로니카':['서브','#6a5acd',[5,6,7,8,9],'뾰족하게 올라오는 보라색 꽃.'],
+ '트위디아':['서브','#8fb8e6',[5,6,7,8,9,10],'하늘색 작은 꽃. 블루스타라고도 불러요.'],
+ '마트리카리아':['필러','#f4f1ea',[4,5,6,7],'작은 데이지 모양. 사이를 채우기 좋아요.'],
+ '스노우볼':['필러','#dfe8c8',[4,5],'연두색에서 하얗게 바뀌는 공 모양 꽃.'],
+ '냉이초':['필러','#e9eedd',[3,4,5],'하트 모양 씨앗이 달린 풀. 자연스러운 느낌.'],
+ '팜파스그라스':['필러','#e6d9b8',[9,10,11],'갈대 같은 큰 깃털. 말려서 오래 둬요.'],
+ '목화':['필러','#f7f5f0',[10,11,12],'겨울 꽃다발과 리스에 많이 써요.'],
+ '남천':['그린','#a3271f',[11,12,1],'붉은 열매와 잎. 크리스마스 장식에 좋아요.'],
+ '소국':['필러','#f2e6a0',[9,10,11],'작은 국화. 저렴하고 오래가요.'],
+ '공작초':['필러','#c9b8ec',[9,10,11],'작은 들국화 같은 꽃.'],
+ '루스커스':['그린','#3f6b3a',null,'잎이 단단해 오래가는 소재.'],
+ '레몬잎':['그린','#4f7d43',null,'윤기 나는 잎. 꽃다발 바깥을 받쳐줘요.'],
+ '은엽아카시아':['그린','#9fb3a8',null,'은빛 작은 잎. 유칼립투스 대신 쓰기 좋아요.'],
+ '아스파라거스':['그린','#5d8a4a',null,'가는 잎이 깃털처럼 퍼져요.'],
+ '안스리움':['메인','#d0103a',null,'광택 나는 하트 모양 꽃. 아주 오래가요.'],
+ '부바르디아':['서브','#f5c7d2',null,'작은 꽃이 모여 피는 꽃.'],
+ '스타티스':['필러','#8a74c9',null,'바스락한 꽃. 말려도 모양이 그대로예요.']
+};
+/* 최근 시세가 없는 꽃의 작년 같은 계절 양재 경매 평균가. aT 기간별 경매통계 자료로 채움.
+   name: {p: 1단 평균가(원), per: '2025년 11~12월'} */
+/* 2025년 양재 화훼공판장 절화 월별 경매 평균가(1단, 원). 품종별 거래량 가중 평균, 한 달 거래가 50단 미만이면 비움.
+   출처: 양재꽃시장 경매시세(flower.at.or.kr), 2026-11-29 조회 */
+const AUCY=2025;
+const AUC={'장미':[10590,14000,8920,8190,9920,6180,5460,6760,9840,10290,12570,14120],'국화':[5790,6520,5890,4460,3310,3660,4250,3710,3620,3810,4400,4340],'거베라':[6110,5860,2410,2340,3330,2430,3340,4500,6090,4840,6840,6080],'프리지아':[3540,2620,1620,1540,2050,470,,,,,3540,3730],'리시안셔스':[18520,22020,23160,12830,8100,6020,6800,6940,9590,10730,16030,16820],'스톡':[4040,5280,3050,3900,3280,2170,870,2510,4110,5290,5870,5390],'백합':[8770,10550,9700,8830,7570,6630,5470,6550,7090,7150,8150,8890],'유칼립투스':[4960,5690,4200,3630,2900,2130,2560,3410,4810,5370,4620,5210],'작약':[,,14130,8110,4790,3330,3000,4890,7990,,,],'루스커스':[1190,1280,1030,1260,1120,920,1000,860,1130,1920,3410,1380],'라넌큘러스':[10880,11400,5500,5550,7850,8600,,,,18430,16150,15510],'튤립':[8880,9010,8660,8580,10020,7380,5810,12240,14310,12820,14780,12360],'트위디아':[12750,12440,7470,5690,4940,4090,5380,6840,8010,10870,13060,11300],'수국':[3430,3760,2750,2090,2360,2700,2680,4190,6780,7440,6670,6340],'해바라기':[3960,6290,4220,3840,3000,3280,3240,3240,3370,2660,4230,4900],'칼라':[7970,12930,13400,10900,11040,8370,8480,14560,14460,11710,10160,11400],'알스트로메리아':[4960,6350,2320,2260,2690,2770,4300,6150,6630,7250,7340,7770],'스타티스':[8830,8180,4510,5010,4950,3380,6230,9140,9980,12530,11200,10870],'공작초':[11440,6150,,7750,5030,4200,4880,4220,5650,5760,11280,9300],'노무라':[4550,4220,5360,4160,1900,1970,1960,2800,3600,2920,2230,3550],'보리사초':[16010,16840,9840,3960,4100,1890,3540,5160,8990,8490,8820,7120],'안개꽃':[11350,17660,12580,14820,12440,13410,12220,13870,22040,20530,20230,15920],'델피니움':[9650,14540,10840,5960,5490,5220,6130,14700,26560,22320,12530,10760],'안스리움':[1620,3240,2130,3620,2780,2310,2340,2720,4610,4480,3660,3170],'금어초':[6650,5130,3050,2910,2720,2240,,,3470,6810,5990,6380],'카네이션':[6430,7620,5480,7890,6980,3710,2950,2090,2230,2040,5820,5350],'캐모마일':[6060,7290,6900,4890,5000,3570,5960,9670,10280,11190,11340,7760],'편백':[1970,2220,2060,1480,1620,1800,1900,1900,1680,1700,2000,1800],'마가렛':[14500,13670,6940,5490,5330,3970,8300,6420,,18670,17500,12700],'엽란':[1160,1270,950,1790,1440,1630,1550,1090,1700,1470,1190,1310],'호접란':[6260,8470,6720,5510,6620,7650,7190,7140,10120,7570,6300,8090],'파니쿰':[10700,9400,7740,5720,3760,3470,3430,3180,5250,7150,9760,8610],'맨드라미':[10950,19200,18820,20250,10250,4770,3560,3190,3410,5080,6680,9820],'메리골드':[6530,6780,,5390,4880,3570,3100,3380,5570,3380,5700,4700],'다알리아':[11110,14230,11760,9430,8880,6170,5810,10500,11790,8620,15700,14250],'석죽':[4970,5700,3740,3830,3550,4490,4170,3410,6610,7330,6300,6520],'알리움':[7780,6240,2410,2400,1150,790,390,,,,,8220],'시레네':[7180,5250,4730,3940,5380,3890,,,7650,7540,9070,7160],'조팝':[,18730,9180,13110,11690,5100,5030,5900,6890,7140,,],'글라디올러스':[9210,10440,6040,4810,5500,5100,9510,10430,9540,9650,15550,21170],'쿠루쿠마':[,,,,,5020,4000,3590,3290,1860,,],'소철':[2870,2890,2790,4430,5740,7080,3170,3070,2110,2430,2600,2150],'스카비오사':[4190,5180,4420,4370,4410,4140,5790,10420,9720,6860,7520,7610],'냉이초':[10290,9670,6670,4520,5310,4750,5090,5430,6560,6510,11510,12380],'천일홍':[5570,6220,4100,6530,8490,3210,2330,2460,3710,3390,5620,10740],'심비디움':[2670,2010,1780,3750,2670,,,,,,5460,4180],'후록스':[9030,11910,10340,11510,9790,5200,4550,6970,8480,7440,9100,9120],'아미초':[9220,9990,6470,5340,5960,3660,6670,12330,12460,11230,14380,11040],'설유화':[13090,13020,8970,6510,4630,5190,4660,6300,6620,6120,5370,],'불노초':[4790,4050,3550,3830,4230,2050,2430,2720,4100,5350,5570,5030],'아스클레피아스':[10360,,13750,15550,9390,4530,5570,4450,5520,8090,16460,16490],'영춘화':[5210,,,7630,6180,4370,4010,4620,4310,4290,4220,5210],'디디스커스':[5200,5840,3880,4230,5250,5030,7330,6410,5950,8080,11220,11360],'아스틸베':[,21090,17190,11250,8570,5100,7010,13710,13440,13120,16890,15840],'캄파눌라':[8410,9120,6420,7090,5540,5290,8490,,,12210,12440,9620],'솔리다고':[13350,11770,8800,8690,5960,2490,3100,4580,5850,6820,11150,11730],'솔리다스터':[,,,6660,4320,2360,2920,2920,5230,6710,8610,9340],'기린초':[,,,,3450,1510,2290,2890,5270,4600,7270,],'과꽃':[4860,5240,4910,4130,4520,3390,3250,4070,5360,5350,,8890],'아네모네':[6810,7030,4450,3910,2420,,9880,4470,5150,8470,11200,11170],'클레마티스':[,,,14170,9100,8230,6870,7020,7310,7590,7060,6220],'명자란':[,,2990,2600,1850,1510,1660,1420,1640,,,],'꽃양배추':[390,,,,,,,,,720,1010,620],'코스모스':[6010,6850,6880,6970,5820,4200,4050,4080,5660,5290,10570,],'베로니카':[6880,,12670,8680,5800,3030,4380,7320,9050,7820,4120,4240],'부들레야':[,,,,,5070,2130,2310,3110,2600,5380,5170],'히페리쿰':[3370,,,,12120,8490,4160,5240,,10480,6760,3490],'부바르디아':[10570,11750,9780,10950,7450,5690,5320,5000,7510,11950,11210,12740],'골드킹':[720,740,800,590,790,850,850,740,1000,1030,1100,1100],'왁스플라워':[9700,8960,6140,,,,,,11930,13040,12680,12970],'아가판서스':[,,,7060,5480,2350,2500,4680,,,,],'아이리스':[5030,5390,3920,5720,4540,,,,,7700,10960,6330],'등골나무':[,,,,,6070,4340,1460,3010,3200,5500,],'용담':[,,,,,14750,14250,10430,11320,13640,22170,],'헬리옵시스':[,,,,15720,7400,4680,4450,6700,10210,,],'개미취':[,,,,,6480,5250,5130,4990,2830,,],'아게라덤':[4310,4090,2920,2770,2000,3120,2420,3070,,6870,6080,3880],'글로리오사':[13690,18260,17590,21560,8580,8480,10870,13340,17900,15740,19660,13630],'오니소갈룸':[,,7870,4370,2550,3600,2780,3830,3820,3900,,],'홍가시':[2170,,,,2300,,1760,,,7010,6110,5450],'스노우볼':[4020,4460,3190,4970,5130,5040,4570,5700,4940,4130,4780,4710],'헬레보루스':[17360,15000,8890,8440,10340,12810,,,,,,19190],'남천':[1540,,,,,2580,2330,,,3280,2660,2340],'심포리카르포스':[2450,,,,,,,21320,18850,6330,5760,5940],'수선화':[6570,5800,4710,6240,,,,,23580,,8650,7580],'루드베키아':[,,10810,9460,3060,5490,4060,2080,3240,7630,,],'아카시아':[5880,7550,5030,3800,2850,,,3810,3800,3890,4460,8520],'크라스페디아':[,,3410,2810,2260,1380,,,,,8410,10350],'신지매':[,,,,,10020,9720,9240,8000,6110,,],'각구도라':[,,,,,,1580,1600,3860,,,],'스위트피':[12930,11950,7320,5270,3780,5360,5450,5530,10820,,,],'백일홍':[,,,3210,4090,4000,2410,3100,5140,4270,7040,3510],'카랑코에':[5940,5960,3960,3980,,,,,,,7740,6680],'부프리움':[7050,10170,7970,5570,5140,7110,5830,,,,,],'극락조화':[18930,7750,4470,15790,14310,,,12570,10380,5610,8940,14350],'히아신스':[8380,10730,6400,7450,8170,8260,7570,8540,,,,],'멜라루카':[4840,5540,6620,4910,,,,,3700,5400,4390,3400],'사루비아':[6540,7020,6010,5120,3920,3710,2060,3290,3570,4880,8210,11490],'금잔화':[2410,4510,2710,1580,1330,660,,,,,,4120],'잎안개':[,,,,4160,4170,2820,1880,3320,5600,8820,8570],'밥티시아':[,,,4640,5020,4240,,,,,,],'니겔라':[,8760,8530,9500,7090,2970,,,,,,],'에키놉스':[,,,18620,13690,11150,12680,12630,,,,],'팜파스그라스':[,,,,,,,960,380,,,3970],'도라지꽃':[,,,,,11330,6360,4270,3810,,,],'금꿩의다리':[,,,,,7860,6960,7150,12580,9490,,],'이끼시아':[,,,,,4840,4030,5340,5980,,,],'시네라리아':[,,15600,12350,10930,8100,,,,,,18260],'뽀삐':[3270,3190,2940,,,,,,,,,7250],'쥐똥나무':[,,,2160,3160,3290,5760,3300,3450,3000,3660,1730],'말채나무':[1560,2340,1540,,,,,,,,3040,3440],'산더소니아':[,,,23260,25450,15890,,21300,23760,22000,23240,13960],'층꽃':[,,,,,7640,6920,5260,4380,5650,12620,9390],'핑크뮬리':[,,,,,,,,2490,4090,,],'스모그트리':[,,,,11120,7230,13130,10150,,,,],'보리':[,3250,1980,2480,,1140,,,,,,],'폴리안테스':[,,,,,5650,5270,6160,6130,,,],'트리플륨':[9020,10060,6900,4090,2940,2260,2740,,3760,5230,6700,6120],'버들나무':[,3580,2400,3430,1950,,2890,,3070,2470,3420,],'연밥':[,,,,,,5870,3840,5090,,,],'천조초':[,,8210,5710,5670,7570,6680,,,,16060,],'헬레늄':[,,,,,4240,,3320,2790,3180,,],'유포로비아':[,,,,,,5190,3040,,,,],'유채':[2330,3100,2310,2790,,,,,,,,],'호엽란':[,,,,,1570,1560,1420,2970,2130,,1730],'라이스플라워':[7920,7560,7600,,,,,,,,,11120],'아스파라거스':[,,,3110,2950,,3060,2590,2960,3520,,],'조':[,,,,,,,1600,1150,1420,1820,],'풍선초':[,,,,,,,5170,5500,6650,5290,],'아킬레아':[,,,3980,2660,3180,2060,,,,,],'매화':[,6700,3020,2520,,,,,,,,],'이베리스':[,13900,14040,18340,9330,5110,,,,,,],'에렌지움':[,,,,5890,4940,3120,,,,,],'피토스포륨':[,,,,6790,6180,5900,6850,6550,6400,5670,],'마타리':[,,,,,,2840,4860,3650,2590,,],'탑사철':[,,,,2210,,1630,1450,,2000,1840,],'다정금':[3020,,,,6720,,,4480,3460,3250,3810,],'비단향':[,,,,,,,,,,5860,5870],'억새풀':[,,,,,,,,1200,5930,4760,],'돈나무':[2800,2920,2840,,,2870,,,,2600,2690,1700],'아마릴리스':[,2220,1220,1350,,,,,6670,,,],'꽃호박':[,,,,,,2380,1310,1390,1200,640,],'미리오그라다스':[5590,,,,6800,,,,,,,7310],'드럼스틱':[,,,,4020,2280,,,,,,],'연꽃':[,,,,,8520,6370,8910,,,,],'디스텔':[,,,,,11170,7860,10070,,,,],'리아트리스':[,,,,,2740,2320,3040,,,,],'맥문동':[,,,,,,4700,2290,4610,,,],'데이지':[,,,,4110,3520,2470,,,,,],'석무초':[,6630,5330,4110,3000,3170,,,,,,],'금사철':[,,,,2320,,,,,7040,2820,1660],'은사철':[,,,1780,2120,,,,,,2690,1230],'꽃고추':[,,,,,,4850,6540,5270,4020,,],'라일락':[,,13310,9190,8490,,,,,,,],'금불초':[,,,,,,2700,1870,,,,],'광나무':[,,,,,3600,3160,,3670,2930,,],'스마일락스':[8000,8000,8000,,,,,,,,,],'사포나리아':[,,,4620,3170,2720,,,,,,],'백야':[,,,,,,,,5370,5620,,],'사철나무':[,,,,2000,,2710,,,7440,2470,2360],'토마토':[,,,,,,,2720,,3600,2620,],'벚꽃':[,3480,2130,6080,,,,,,,,],'반다':[2950,,3150,,3670,4870,4250,3390,,,,],'홍화':[,,,,,2500,,,,,,],'엉겅퀴':[,10620,,6040,4790,2070,,,,,,],'익시아':[,,3420,1810,,,,,,,,],'꽈리':[,,,,,,3100,2150,4090,4880,,],'부들':[,,,,,2350,1840,2050,,,,],'모나르다':[,,,,,3830,5180,,,,,],'팥꽃나무':[,,,4490,,,,,,,,],'케로네':[,,,,,,,4510,4710,,,],'아스트란시아':[,,12430,8770,6610,4410,,,,,,],'수레국':[,,,,6220,3670,,,,,,],'체코수아':[,,,7080,2990,2350,,,,,,],'여우얼굴':[,,,,,,,,6070,5050,5320,],'천리향':[2260,,,,,,,2690,,,,],'에키네시아':[,,,,,4330,3110,,,,,],'호랑이눈':[,,,,,4620,4230,5730,,,,],'샐릭스':[,,,,4700,,,,,,,],'백묘국':[,,,,,,,,,,4700,3430],'몬스테라':[,,,,,1530,1380,1840,,1990,,],'옥잠화':[,,,,,,,2640,2270,,,],'노단새':[,,8670,3550,,,,,,,,],'헬리크리섬':[,,,6920,7730,3770,2550,,,,,],'상사화':[,,,,,,,3300,10130,,,],'까치밥':[,,,,,,,,,5830,4800,3670],'아티쵸크':[,,,,6880,8980,,,,,,],'셀륨':[,,,,,1780,1740,1580,,,,]};
+const ALIAS={'리시안사스':'리시안셔스','리시안':'리시안셔스','카라':'칼라','달리아':'다알리아','유칼리':'유칼립투스','후리지아':'프리지아','히페리컴':'히페리쿰','골든볼':'크라스페디아','블루스타':'트위디아','비부르눔':'스노우볼','안개':'안개꽃','튜립':'튤립','라넌':'라넌큘러스','알스트로':'알스트로메리아','폼폼':'소국','퐁퐁':'소국','목화솜':'목화','옥시페탈륨':'트위디아','스톡크':'스톡','안시리움':'안스리움','하이페리콤':'히페리쿰','브바르디아':'부바르디아','히야신스':'히아신스','수선':'수선화','팜파스':'팜파스그라스','비부리움':'스노우볼','아스그레피아스':'아스클레피아스','알스트메리아':'알스트로메리아','양귀비':'뽀삐','카모마일':'캐모마일','마거릿':'마가렛','마가렛트':'마가렛'};
+const ALLN=[...new Set([...NAMES_PRE(),...Object.keys(CATALOG),...Object.keys(AUC)])];
+function NAMES_PRE(){return rows.map(x=>x.name);}
+const monthsOf=n=>SEASON[n]||(CATALOG[n]?CATALOG[n][2]:null);
+const mtxt=m=>!m?'사계절':m.length>2?`${m[0]}~${m[m.length-1]}월`:m.map(x=>x+'월').join(', ');
+const inSeason=n=>{const m=monthsOf(n);return !!(m&&m.includes(MON));};
+const mkt=p=>Math.round(p*MULT/500)*500;
+function kv(a){return `<div class="kv">${a.map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('')}</div>`;}
+function chart(n){const a=AUC[n];if(!a)return '';const vals=Array.from({length:12},(_,i)=>a[i]||0);const mx=Math.max(...vals);if(!mx)return '';
+  const known=vals.map((v,i)=>[v,i+1]).filter(x=>x[0]);const lo=known.reduce((p,q)=>q[0]<p[0]?q:p),hi=known.reduce((p,q)=>q[0]>p[0]?q:p);
+  return `<div class="mchart" role="img" aria-label="${AUCY}년 월별 경매 평균가, 가장 쌌던 달 ${lo[1]}월, 가장 비쌌던 달 ${hi[1]}월">${vals.map((v,i)=>`<div class="mc${i+1===MON?' now':''}" title="${i+1}월 ${v?won(v):'거래 거의 없음'}"><b><i style="height:${v?Math.max(5,Math.round(v/mx*100)):0}%"></i></b><span>${i+1}</span></div>`).join('')}</div>
+  <p class="small muted">${AUCY}년 양재 경매 월평균(1단) · 가장 쌌던 달 ${lo[1]}월 ${won(lo[0])} · 가장 비쌌던 달 ${hi[1]}월 ${won(hi[0])}${known.length<12?' · 빈 칸은 거래가 거의 없던 달':''}</p>`;}
+function showFlower(n){
+  const el=document.getElementById('fres'),x=byName[n],c=CATALOG[n],a=AUC[n];
+  if(x||!a)return showFlowerOld(n);
+  const pm=a[MON-1],role=c?c[0]:'양재 경매 품목',color=c?c[1]:'var(--fill)';
+  const have=Array.from({length:12},(_,i)=>a[i]?i+1:0).filter(Boolean);
+  const seasonLbl=monthsOf(n)?`${mtxt(monthsOf(n))}${inSeason(n)?' · 지금 제철':''}`:(have.length===12?'1년 내내 나와요':`주로 ${have.join('·')}월`);
+  el.innerHTML=fthumb(n)+`<div class="ft"><span class="sw" style="background:${color}"></span><b>${fname(n)}</b><span class="muted small">${esc(role)}</span></div>`+
+   kv([[`작년 ${MON}월 경매 평균 (1단)`,pm?won(pm):'거래 거의 없음'],['꽃시장 예상가',pm?`약 ${won(mkt(pm))}`:'-'],[monthsOf(n)?'제철':'경매에 나온 달',seasonLbl]])+
+   (c?`<p class="small">${esc(c[3])}</p>`:'')+chart(n)+
+   `<p class="small muted">${pm?`최근 2주 시세는 따로 모으지 않은 꽃이라 작년 같은 달 양재 경매 평균으로 보여줘요. 올해 가격과 다를 수 있어요.`:`작년 ${MON}월엔 양재 경매에 거의 나오지 않았어요. 지금은 꽃시장에서 구하기 어려울 수 있어요.`}</p>`+
+   `<button type="button" class="btn ghost" data-tomemo="${esc(n)}">시장 메모에 적기</button>`;
+}
+function showFlowerOld(n){
+  const el=document.getElementById('fres'),x=byName[n],c=CATALOG[n];
+  const head=(role,color)=>fthumb(n)+`<div class="ft"><span class="sw" style="background:${color}"></span><b>${fname(n)}</b><span class="muted small">${esc(role)}</span></div>`;
+  const ss=`${mtxt(monthsOf(n))}${inSeason(n)?' · 지금 제철':''}`;
+  if(x){
+    el.innerHTML=head(x.role,x.color)+kv([['지금 꽃시장 예상가 (1단)',won(x.market)],['평소와 비교',`${LBL[x.level][0]} ${x.score!=null?pct(x.score):''}`],['작년 이맘때 예상가',x.ly?won(mkt(x.ly)):'-'],['제철',ss]])+
+    `<p class="small muted">최근 2주(${DATA.recent}) 양재 경매가 기준이에요.${PER[n]?` 1단은 보통 ${PER[n]}송이 안팎이에요.`:''}</p><button type="button" class="btn" data-addr="${esc(n)}">영수증에 담기</button>`+chart(n);
+  }else if(c){
+    const sa=SEASONAVG[n];
+    el.innerHTML=head(c[0],c[1])+kv([['제철',ss],['쓰임',c[0]],...(sa?[[`${sa.per} 경매 평균 (1단)`,won(sa.p)],['꽃시장 예상가',`약 ${won(mkt(sa.p))}`]]:[])])+
+    `<p class="small">${esc(c[3])}</p>`+(sa?`<p class="small muted">최근 2주는 거래 자료가 부족해서 작년 같은 계절의 양재 경매 평균으로 대신 보여줘요. 올해 가격과 다를 수 있어요.</p>`:
+    `<p class="small muted">양재 경매에서 거래가 적어 아직 시세 자료를 넣지 못했어요. 꽃시장에서 가격을 물어보면 시장 메모에 적어두세요.</p>`)+
+    `<button type="button" class="btn ghost" data-tomemo="${esc(n)}">시장 메모에 적기</button>`;
+  }
+}
+function flowerSearch(raw){
+  const el=document.getElementById('fres');const q=(raw||'').replace(/\s/g,'');if(!q){el.innerHTML='';return;}
+  const n=ALIAS[q]||q;
+  if(byName[n]||CATALOG[n]||AUC[n])return showFlower(n);
+  const hits=ALLN.filter(a=>a.includes(n)||n.includes(a)||Object.entries(ALIAS).some(([k,v])=>v===a&&k.includes(n)));
+  if(hits.length===1)return showFlower(hits[0]);
+  el.innerHTML=hits.length?`<p class="small muted">이 중에 찾는 꽃이 있나요?</p><div class="chips sm">${hits.map(h=>`<button type="button" data-fq="${esc(h)}">${esc(h)}</button>`).join('')}</div>`
+    :`<p>아직 목록에 없는 꽃이에요.</p><p class="small muted">꽃시장에서 보면 시장 메모에 이름과 가격을 적어두세요. 다음에 비교할 수 있어요.</p>`;
+}
+document.getElementById('fq-dl').innerHTML=ALLN.map(n=>`<option value="${esc(n)}">`).join('');
+{const pop=ALLN.filter(inSeason).slice(0,10);document.getElementById('fqPop').innerHTML=pop.map(n=>`<button type="button" data-fq="${esc(n)}">${esc(n)}</button>`).join('');}
+{const more=Object.keys(CATALOG).filter(inSeason);document.getElementById('seasonMore').innerHTML=more.length?`최근 시세는 없지만 이번 달 제철인 꽃: ${more.map(n=>`<button type="button" data-fq="${esc(n)}">${esc(n)}</button>`).join(' ')}`:'';}
+document.getElementById('fqb').addEventListener('click',()=>flowerSearch(document.getElementById('fq').value));
+document.getElementById('fq').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();flowerSearch(e.target.value);}});
+document.getElementById('fq').addEventListener('change',e=>flowerSearch(e.target.value));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fq]');if(b){const v=b.dataset.fq;document.getElementById('fq').value=v;flowerSearch(v);document.getElementById('fres').scrollIntoView({block:'nearest'});return;}
+  const m=e.target.closest('[data-tomemo]');if(m){location.hash='#memo';setTimeout(()=>{const i=document.getElementById('mf-f');if(i){i.value=m.dataset.tomemo;i.focus();}},50);}});
+
+
+/* ---------- 예산 영수증 ---------- */
+const PER={'장미':10,'리시안셔스':10,'거베라':10,'튤립':10,'라넌큘러스':10,'카네이션':20,'수국':1,'프리지아':10,'국화':10,'스톡':10,'칼라':10,'백합':5,'해바라기':10,'다알리아':5,'알스트로메리아':10,'아네모네':10,'히페리쿰':10};
+const NAMES=rows.map(x=>x.name);
+const EXTRAS={b:[{n:'포장지 (2~3장)',p:3000,on:true},{n:'리본',p:1000,on:true},{n:'꽃다발 포장 맡기기',p:10000,on:false},{n:'물 포장 · 컨디셔닝',p:2000,on:false}],
+ v:[{n:'꽃 영양제',p:1000,on:true},{n:'물 포장 (들고 오는 동안)',p:2000,on:false},{n:'화병',p:15000,on:false},{n:'꽃가위',p:5000,on:false}]};
+let use='b';
+const PRESETS=[
+ {n:'장미 한 아름',it:[['장미',3]]},
+ {n:'화병에 튤립',u:'v',it:[['튤립',1],['유칼립투스',1]]},
+ {n:'화병에 수국 한 송이',u:'v',it:[['수국',1],['유칼립투스',1]]},
+ {n:'라벤더 리시안셔스',it:[['리시안셔스',2],['안개꽃',1]]},
+ {n:'화이트 가든',it:[['칼라',1],['리시안셔스',1],['안개꽃',1],['유칼립투스',1]]},
+ {n:'쨍한 거베라',it:[['거베라',2],['유칼립투스',1]]},
+ {n:'크리스마스',it:[['장미',2],['히페리쿰',1],['편백',1]]}
+];
+let cart=[['장미',3]], extras=EXTRAS.b.map(e=>({...e}));
+const unitPrice=n=>byName[n].market;
+function stems(n,q){return PER[n]?`약 ${PER[n]*q}송이`:'';}
+function addSel(){document.getElementById('addf').innerHTML=rows.map(x=>`<option value="${esc(x.name)}">${esc(x.name)} · ${esc(x.role)} · 1단 ${won(x.market)}</option>`).join('');}
+function renderPresets(){document.getElementById('presets').innerHTML=PRESETS.map((p,i)=>`<button type="button" data-preset="${i}">${esc(p.n)}</button>`).join('');}
+function renderItems(){
+  const ul=document.getElementById('items');
+  ul.innerHTML=cart.length?cart.map(([n,q],i)=>{const x=byName[n];return `<li><div class="nm"><b>${fname(n)}</b><span>${esc(x.role)} · ${stems(n,q)||'1단 기준'} · 시세 ${LBL[x.level][0]}</span></div>
+    <div class="step"><button type="button" data-dec="${i}" aria-label="${esc(n)} 한 단 빼기">−</button><output>${q}단</output><button type="button" data-inc="${i}" aria-label="${esc(n)} 한 단 더하기">+</button></div>
+    <span class="pr">${won(unitPrice(n)*q)}</span><button type="button" class="x" data-rm="${i}">빼기</button></li>`;}).join(''):'<li class="empty">아직 담은 꽃이 없어요. 추천 조합을 누르거나 꽃을 추가해보세요.</li>';
+  const roles=new Set(cart.map(([n])=>byName[n].role));
+  const dear=cart.filter(([n])=>byName[n].level==='hi').map(([n])=>n);
+  const tips=[];
+  if(cart.length&&!roles.has('메인'))tips.push('메인 꽃이 없어요. 장미나 거베라처럼 주인공 꽃을 하나 넣어보세요.');
+  if(cart.length&&!roles.has('그린')&&!roles.has('필러'))tips.push('사이를 채울 안개꽃이나 유칼립투스를 1단 더하면 훨씬 풍성해 보여요.');
+  if(use==='v'&&cart.length)tips.push('화병에 꽂을 땐 줄기 끝을 사선으로 자르고, 물에 잠기는 잎은 떼어주면 오래가요.');
+  if(dear.length)tips.push(`지금 평소보다 비싼 꽃: ${dear.join(', ')}. 꽃 추천 메뉴에서 지금 싼 꽃을 확인해보세요.`);
+  document.getElementById('balance').textContent=tips.join(' ');
+}
+function setUse(u,keepEx){use=u;if(!keepEx)extras=EXTRAS[u].map(e=>({...e}));
+  document.getElementById('u-b').setAttribute('aria-pressed',String(u==='b'));document.getElementById('u-v').setAttribute('aria-pressed',String(u==='v'));
+  document.getElementById('exLab').firstChild.textContent=u==='v'?'화병 준비물 ':'포장과 부자재 ';}
+function renderExtras(){document.getElementById('extras').innerHTML=extras.map((e,i)=>`<label><input type="checkbox" data-ex="${i}" ${e.on?'checked':''}><span>${esc(e.n)}</span><input type="number" min="0" step="500" value="${e.p}" data-ep="${i}" aria-label="${esc(e.n)} 금액"></label>`).join('');}
+function totals(){const flowers=cart.reduce((a,[n,q])=>a+unitPrice(n)*q,0);const ex=extras.filter(e=>e.on).reduce((a,e)=>a+e.p,0);return {flowers,ex,total:flowers+ex};}
+function code(){const f=cart.map(([n,q])=>String.fromCharCode(97+NAMES.indexOf(n))+q).join('');const e=extras.map(x=>x.on?1:0).join('');return 'r-'+(f||'0')+'-'+e+(use==='v'?'-v':'');}
+function decode(h){const m=/^#r-([a-z0-9]*)-([01]{4})(-v)?$/.exec(h);if(!m)return false;setUse(m[3]?'v':'b');const c=[];const re=/([a-z])(\d{1,2})/g;let t;while((t=re.exec(m[1]))){const n=NAMES[t[1].charCodeAt(0)-97];const q=Math.min(20,+t[2]);if(n&&q>0)c.push([n,q]);}
+  cart=c;m[2].split('').forEach((v,i)=>extras[i].on=v==='1');return true;}
+function renderReceipt(){
+  const t=totals(),d=new Date(),ds=`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`;
+  const lo=Math.round(t.flowers/0.7/1000)*1000,hi=Math.round(t.flowers/0.5/1000)*1000;
+  document.getElementById('receipt').innerHTML=`<div class="c"><p class="title">Bloom Hunt</p><div class="tiny">꽃시장 장보기 예산 영수증 · ${use==='v'?'화병용':'꽃다발'}</div><div class="tiny">${ds} · 시세 기준일 ${DATA.asof}</div></div>
+  <div class="dash"></div>
+  <div class="ln tiny"><span>품목 · 수량</span><span>예상 금액</span></div><div class="dash"></div>
+  ${cart.length?cart.map(([n,q])=>`<div class="ln"><span>${esc(n)} × ${q}단</span><span>${won(unitPrice(n)*q)}</span></div><div class="sub">${stems(n,q)?stems(n,q)+' · ':''}1단 ${won(unitPrice(n))}</div>`).join(''):'<div class="tiny">담은 꽃 없음</div>'}
+  <div class="dash"></div>
+  <div class="ln"><span>꽃 소계</span><span>${won(t.flowers)}</span></div>
+  ${extras.filter(e=>e.on).map(e=>`<div class="ln"><span>${esc(e.n)}</span><span>${won(e.p)}</span></div>`).join('')}
+  <div class="dash"></div>
+  <div class="ln tot"><span>예상 합계</span><span>${won(t.total)}</span></div>
+  <div class="ln tiny" style="margin-top:4px"><span>준비할 예산 (±20%)</span><span>${won(Math.round(t.total*0.8/1000)*1000)} ~ ${won(Math.round(t.total*1.2/1000)*1000)}</span></div>
+  <div class="dash"></div>
+  <div class="ln tiny"><span>같은 꽃을 꽃집에서 사면</span><span>약 ${won(lo)} ~ ${won(hi)}</span></div>
+  <div class="dash"></div>
+  <div class="c tiny">실제 결제 영수증이 아닌 예상 견적이에요.<br>꽃값은 양재 경매 평균가 × 1.3 추정이고<br>가게와 날짜마다 달라요.</div>
+  <div class="c code" style="margin-top:12px">${esc(code().toUpperCase())}</div>`;
+}
+function receiptText(){const t=totals();return [`[Bloom Hunt 예산 영수증 · ${use==='v'?'화병용':'꽃다발'}]`,...cart.map(([n,q])=>`${n} ${q}단 ${won(unitPrice(n)*q)}`),...extras.filter(e=>e.on).map(e=>`${e.n} ${won(e.p)}`),`예상 합계 ${won(t.total)}`,`(시세 기준일 ${DATA.asof}, 예상 견적)`].join('\n');}
+function shareUrl(){return location.href.split('#')[0]+'#'+code();}
+function renderReceiptAll(){renderItems();renderReceipt();}
+async function copy(txt,okMsg){const msg=document.getElementById('shareMsg'),box=document.getElementById('shareBox');
+  try{await navigator.clipboard.writeText(txt);msg.textContent=okMsg;box.hidden=true;}catch(e){box.hidden=false;box.value=txt;box.focus();box.select();msg.textContent='자동 복사가 막혀 있어요. 아래 내용을 길게 눌러 복사하세요.';}}
+document.getElementById('copyLink').addEventListener('click',()=>copy(shareUrl(),'링크를 복사했어요. 받는 사람이 열면 같은 영수증이 보여요.'));
+document.getElementById('copyText').addEventListener('click',()=>copy(receiptText(),'영수증 내용을 글로 복사했어요. 메신저에 붙여넣으세요.'));
+document.getElementById('addb').addEventListener('click',()=>{const n=document.getElementById('addf').value;const f=cart.find(c=>c[0]===n);if(f)f[1]=Math.min(20,f[1]+1);else cart.push([n,1]);renderReceiptAll();});
+document.getElementById('v-receipt').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+  if(d.preset!=null){const p=PRESETS[+d.preset];cart=p.it.map(x=>x.slice());if((p.u||'b')!==use){setUse(p.u||'b');renderExtras();}}
+  else if(t.id==='u-b'||t.id==='u-v'){const u=t.id==='u-v'?'v':'b';if(u===use)return;setUse(u);renderExtras();}
+  else if(d.inc!=null){cart[+d.inc][1]=Math.min(20,cart[+d.inc][1]+1);}
+  else if(d.dec!=null){const i=+d.dec;cart[i][1]--;if(cart[i][1]<1)cart.splice(i,1);}
+  else if(d.rm!=null){cart.splice(+d.rm,1);}
+  else return; renderReceiptAll();});
+document.getElementById('extras').addEventListener('change',e=>{const t=e.target;if(t.dataset.ex!=null)extras[+t.dataset.ex].on=t.checked;if(t.dataset.ep!=null)extras[+t.dataset.ep].p=Math.max(0,Math.round(+t.value||0));renderReceipt();});
+function route(){const h=location.hash;const isMemo=h==='#memo';const isRc=h==='#combo'||h==='#receipt'||h.startsWith('#r-');const isCheck=!isMemo&&!isRc;if(h.startsWith('#r-')){if(decode(h)){renderExtras();renderReceiptAll();document.getElementById('shareMsg').textContent='공유받은 영수증이에요. 꽃을 바꾸면 내 영수증이 돼요.';}}
+  const isR=isRc;{const it=document.getElementById('intro');let off=false;try{off=localStorage.getItem('bh-intro-off')==='1';}catch(e){}if(it){it.hidden=!isCheck||off;document.getElementById('introBack').hidden=!(off&&isCheck);if(window.syncAd)syncAd();}}for(const [id,show] of [['v-check',isCheck],['h-check',isCheck],['v-memo',isMemo],['h-memo',isMemo],['v-receipt',isR],['h-receipt',isR]])document.getElementById(id).hidden=!show;
+  document.getElementById('t-check').classList.toggle('on',isCheck);document.getElementById('t-memo').classList.toggle('on',isMemo);document.getElementById('t-receipt').classList.toggle('on',isR);}
+
+/* ---------- 시장 메모 ---------- */
+const MARKETS=[
+ {id:'goter',n:'고속터미널',full:'고속터미널 꽃시장 (강남고속버스터미널 3층)',top:['← 경부선 쪽 에스컬레이터','영동선 쪽 →'],bottom:'꽃다발 포장해주는 가게는 생화 구역 근처에 있어요',
+  zones:[{n:'생화',note:'자정 ~ 오후 1시',rows:['A','B','C','D','E']},{n:'조화 · 인테리어 꽃',note:'자정 ~ 오후 6시',rows:['G','H']},{n:'화분 · 꽃병 · 부자재',note:'',rows:['J']}],
+  info:'서울 서초구 신반포로 194 강남고속버스터미널 3층. 고속터미널역에서 경부선 쪽으로 올라가요. 생화는 자정부터 오후 1시까지, 조화는 오후 6시까지 열고 일요일은 쉬어요. 막 들어온 싱싱한 꽃은 누워 있고, 물동이에 꽂힌 꽃은 조금 지난 꽃일 수 있어요. 카드보다 현금이 편해요.'},
+ {id:'yangjae',n:'양재',full:'양재 꽃시장 (aT화훼공판장)',top:['생화 도매시장 · 지하 꽃상가','분화매장 · 자재상가'],bottom:'자재 상가는 분화매장 가동 · 나동 뒤편에 있어요',
+  zones:[{n:'생화 도매시장',note:'23:30 ~ 정오',rows:['A','B','C','D']},{n:'지하 꽃상가 · 꽃다발 · 꽃바구니',note:'',rows:['E','F']},{n:'분화매장 가동 · 나동',note:'07 ~ 19시',rows:['G','H']},{n:'자재 · 조화 상가',note:'23:30 ~ 오후 3시',rows:['J']}],
+  info:'서울 서초구 강남대로 27 (aT센터). 신분당선 양재시민의숲역 4번 출구에서 걸어서 5분이에요. 생화 매장은 밤 11시 30분부터 정오까지, 자재 · 조화는 오후 3시까지, 분화매장은 오전 7시부터 저녁 7시까지 열어요. 일요일은 대부분 쉬지만 가게마다 달라요. 주차는 1시간 3,000원이고, 3만 원 이상 사면 1시간 무료예요.'},
+ {id:'namdaemun',n:'남대문',full:'남대문 꽃시장 (대도꽃종합상가 · E-월드 3층)',top:['← 1번 출입구','화분 · 소품 쪽 →'],bottom:'꽃다발이나 꽃바구니로 만들어 파는 가게도 있어요',
+  zones:[{n:'생화',note:'새벽 ~ 오후',rows:['A','B','C']},{n:'조화 · 인테리어 소품',note:'',rows:['D','E']},{n:'화분 · 부자재',note:'',rows:['F']}],
+  info:'서울 중구 남대문시장4길 21 E-월드 3층. 4호선 회현역 5번 출구로 나가 남대문시장 관광안내소를 지나면 돼요. 1960년에 생긴 우리나라 첫 꽃 도매시장이에요. 새벽 5시 30분쯤 열고, 평일은 오후 5시쯤, 토요일 · 공휴일은 오후 2시쯤 닫는 가게가 많아요. 일요일은 쉬어요.'},
+ {id:'jongno',n:'종로',full:'종로 꽃시장 (종로5가 ~ 6가 길가)',top:['← 종로5가역 쪽','동대문역 쪽 →'],bottom:'길가 노점식이라 가게 칸 대신 길 양쪽에 번호를 붙였어요',
+  zones:[{n:'길 북쪽 가게',note:'',rows:['A']},{n:'길 남쪽 가게',note:'',rows:['B']}],aisleWord:'도로',cols:10,
+  info:'1호선 종로5가역과 동대문역 사이, 종로6가 길가에 가게가 줄지어 있어요. 꽃 모종, 묘목, 채소 모종, 화분이 많고 생화 다발보다는 화분 위주예요. 오전 9시부터 오후 6시까지 여는 가게가 많지만 가게마다 달라요.'}
+];
+const MK=Object.fromEntries(MARKETS.map(m=>[m.id,m]));
+function stallsOf(m){const out=[];const c=m.cols||8;m.zones.forEach(z=>z.rows.forEach(r=>{for(let i=1;i<=c;i++)out.push({id:r+i,row:r,def:r+'-'+String(i).padStart(2,'0')});}));return out;}
+const CONDS=['막 들어옴 (누워 있음)','봉오리','활짝','싱싱함','조금 지남'];
+const RATE=['','시들했어요','조금 지났어요','보통이에요','싱싱해요','아주 싱싱해요'];
+const FLW='<svg viewBox="0 0 24 24" aria-hidden="true"><g>'+[0,72,144,216,288].map(a=>`<ellipse cx="12" cy="6.6" rx="3.6" ry="5" transform="rotate(${a} 12 12)"/>`).join('')+'</g><circle cx="12" cy="12" r="2.6" class="c"/></svg>';
+const flowers=(r,cls='rv')=>`<span class="${cls}" aria-label="꽃 상태 ${r}점, ${RATE[r]}">${[1,2,3,4,5].map(k=>`<i class="${k<=r?'on':''}">${FLW}</i>`).join('')}</span>`;
+function condText(n){const parts=[];if(n.stage)parts.push(n.stage==='bud'?'봉오리':'활짝');if(!n.rate&&n.cond&&n.cond.length)parts.push(n.cond.map(i=>CONDS[i]).join(', '));return parts.join(' · ');}
+let MEMO={names:{},favs:{},notes:[]};let mdb=null,muid=null,saving=null,assetsNS=null;
+let curM='goter',sel='A1';
+const K=(m,id)=>m+':'+id;
+function stallName(m,id){return MEMO.names[K(m,id)]||(stallsOf(MK[m]).find(x=>x.id===id)||{def:id}).def;}
+function migrate(v){const o={names:{},favs:{},notes:[]};for(const [k,x] of Object.entries(v.names||{}))o.names[k.includes(':')?k:'goter:'+k]=x;for(const [k,x] of Object.entries(v.favs||{}))o.favs[k.includes(':')?k:'goter:'+k]=x;
+  o.notes=(v.notes||[]).map(n=>({...n,m:n.m&&MK[n.m]?n.m:'goter'}));return o;}
+const safeSrc=u=>typeof u==='string'&&(/^\/_blob\//.test(u)||/^data:image\/(jpeg|png|webp);base64,/.test(u)||/^https:\/\//.test(u))?u:'';
+function lsGet(){try{const v=JSON.parse(localStorage.getItem('kkb-memo')||'null');if(v&&v.notes)MEMO=migrate(v);}catch(e){}}
+function lsSet(){try{localStorage.setItem('kkb-memo',JSON.stringify(MEMO));}catch(e){}}
+async function persist(){lsSet();if(!mdb||!muid)return;const doc=mdb.collection('data/users/'+muid).doc('gotermemo');
+  saving=(saving||Promise.resolve()).then(()=>doc.set({names:MEMO.names,favs:MEMO.favs,notes:MEMO.notes,at:Date.now()})).then(()=>{document.getElementById('syncMsg').textContent='내 계정에 저장됐어요.';},()=>{document.getElementById('syncMsg').textContent='저장하지 못했어요. 이 기기에만 임시로 남겨둘게요.';});}
+async function memoInit(){lsGet();renderMarket();
+  const msg=document.getElementById('syncMsg');let done=false;const tm=setTimeout(()=>{if(!done)msg.textContent='이 기기에만 저장돼요.';},10000);
+  try{const [db,user,as]=await Promise.all([window.claude?claude.use('db'):null,window.claude?claude.use('user'):null,window.claude?claude.use('assets').catch(()=>null):null]);assetsNS=as||null;
+    if(!db||!user){done=true;clearTimeout(tm);msg.textContent='로그인하지 않아서 이 기기에만 저장돼요.';return;}
+    mdb=db;muid=await user.id();const snap=await db.collection('data/users/'+muid).doc('gotermemo').get();done=true;clearTimeout(tm);
+    const d=snap&&(snap.data?snap.data():snap);if(d&&Array.isArray(d.notes)){MEMO=migrate(d);lsSet();}else if(MEMO.notes.length){persist();}
+    msg.textContent='내 계정에 저장돼요. 다른 기기에서도 보여요.';renderMarket();renderGroups();
+  }catch(e){done=true;clearTimeout(tm);msg.textContent='이 기기에만 저장돼요.';}}
+function renderMarket(){const m=MK[curM];
+  document.querySelectorAll('#mkts button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mkt===curM)));
+  document.getElementById('mktInfo').innerHTML=`<b>${esc(m.full)}</b> · ${esc(m.info)}`;
+  document.getElementById('floor').setAttribute('aria-label',m.full+' 예시 배치도');renderFloor();renderPanel();}
+function renderFloor(hitIds=[]){const m=MK[curM];const st=stallsOf(m);const c=m.cols||8;
+  const has=new Set(MEMO.notes.filter(n=>n.m===curM).map(n=>n.stall));const aisle=`<div class="aisle">${esc(m.aisleWord||'통로')}</div>`;
+  const fl=document.getElementById('floor');fl.style.setProperty('--cols',c);
+  fl.innerHTML=`<div class="entry"><span>${esc(m.top[0])}</span><span>${esc(m.top[1])}</span></div>`+m.zones.map(z=>`<div class="zone"><h4>${esc(z.n)}<span>${esc(z.note)}</span></h4>${z.rows.map(r=>`<div class="stalls">${st.filter(x=>x.row===r).map(x=>{const k=K(curM,x.id),nm=stallName(curM,x.id);return `<button type="button" class="stall${has.has(x.id)?' has':''}${MEMO.favs[k]?' fav':''}${x.id===sel?' sel':''}${hitIds.includes(x.id)?' hit':''}" data-stall="${x.id}" aria-label="${esc(nm)}${MEMO.favs[k]?', 즐겨찾기':''}">${esc(nm)}</button>`;}).join('')}</div>`).join(aisle)}</div>`).join(aisle)+`<div class="entry"><span>${esc(m.bottom)}</span></div>`;}
+function renderPanel(){const k=K(curM,sel);
+  const p=document.getElementById('stallPanel');const notes=MEMO.notes.filter(n=>n.m===curM&&n.stall===sel);
+  p.innerHTML=`<p class="small muted" style="margin:0">${esc(MK[curM].n)} · 선택한 가게</p><h3>${esc(stallName(curM,sel))}${MEMO.favs[k]?' ★':''}</h3>
+  <div class="rename"><label for="rn" class="sr">가게 이름</label><input id="rn" value="${esc(MEMO.names[k]||'')}" placeholder="간판 이름이나 호수 (예: 꽃나라 37호)" maxlength="24"><button type="button" class="btn ghost" id="rnb">저장</button></div>
+  <button type="button" class="linkbtn" id="favb">${MEMO.favs[k]?'즐겨찾기 해제':'★ 즐겨찾기'}</button>
+  <form id="mf">
+    <div class="two"><div><label for="mf-f" class="small">꽃</label><input id="mf-f" list="mf-dl" required placeholder="장미" maxlength="20"><datalist id="mf-dl">${ALLN.map(n=>`<option value="${esc(n)}">`).join('')}</datalist></div>
+    <div><label for="mf-p" class="small">1단 가격 (원)</label><input id="mf-p" type="number" inputmode="numeric" min="0" step="500" placeholder="12000"></div></div>
+    <div><span class="small" id="rt-l">꽃 상태</span><div class="rate" id="mf-rate" role="radiogroup" aria-labelledby="rt-l">${[1,2,3,4,5].map(k=>`<label title="${RATE[k]}"><input class="sr" type="radio" name="rate" value="${k}" aria-label="${k}점, ${RATE[k]}"><i>${FLW}</i></label>`).join('')}<span class="small muted" id="rt-t">눌러서 매겨주세요</span></div>
+    <div class="conds"><label><input type="radio" name="stage" value="bud">봉오리</label><label><input type="radio" name="stage" value="open">활짝</label></div></div>
+    <div><label for="mf-n" class="small">메모</label><input id="mf-n" maxlength="60" placeholder="색이 진함, 사장님 친절, 반 단도 됨"></div>
+    <div class="photoin"><label for="mf-ph" class="small">꽃 사진 (선택)</label><input id="mf-ph" type="file" accept="image/*"><span id="mf-prev" class="phprev" hidden></span></div>
+    <button class="btn" id="mf-go">이 가게에 메모 남기기</button><p class="small muted" id="mf-msg" aria-live="polite" style="margin:0"></p>
+  </form>
+  ${notes.length?`<ul class="mlist">${notes.map(noteLi).join('')}</ul>`:'<p class="small muted" style="margin-top:14px">아직 이 가게에 남긴 메모가 없어요.</p>'}`;}
+function noteLi(n){const x=byName[n.flower];const ref=x?x.market:null;const ph=safeSrc(n.photo);
+  const cmp=n.price&&ref?` · 경매 기준 예상가 ${won(ref)}보다 ${n.price>ref*1.1?'비쌈':n.price<ref*0.9?'쌈':'비슷'}`:'';
+  const th=ph?`<button type="button" class="thumb" data-photo="${esc(n.id)}" aria-label="${esc(n.flower)} 사진 크게 보기"><img src="${esc(ph)}" alt="" loading="lazy"></button>`:PHOTO[n.flower]?`<button type="button" class="thumb stock" data-fphoto="${esc(n.flower)}" aria-label="${esc(n.flower)} 참고 사진 보기"><img src="${PHOTO[n.flower].src}" alt="" loading="lazy"></button>`:`<span class="thumb none" aria-hidden="true">${esc([...n.flower][0]||'꽃')}</span>`;
+  return `<li>${th}<b>${fname(n.flower)}</b><span class="p">${n.price?won(n.price):'가격 미입력'}</span><span class="meta">${n.rate?flowers(n.rate)+' ':''}${esc(MK[n.m].n)} · ${esc(stallName(n.m,n.stall))}${condText(n)?' · '+esc(condText(n)):''}${!n.rate&&!condText(n)?' · 상태 미입력':''}${n.memo?' · '+esc(n.memo):''}${cmp}</span>
+  <span class="acts">${x?`<button type="button" class="linkbtn" data-tocart="${esc(n.id)}">영수증에 담기</button>`:''}<button type="button" class="linkbtn" data-goto="${esc(n.id)}">지도에서 보기</button><button type="button" class="linkbtn" data-del="${esc(n.id)}">삭제</button></span></li>`;}
+function renderGroups(){
+  const q=(document.getElementById('mq').value||'').trim();const g={};
+  MEMO.notes.filter(n=>!q||n.flower.includes(q)).forEach(n=>{(g[n.flower]=g[n.flower]||[]).push(n);});
+  const keys=Object.keys(g).sort((a,b)=>g[b].length-g[a].length);
+  document.getElementById('memoGroups').innerHTML=keys.length?keys.map(k=>{const list=g[k].slice().sort((a,b)=>(a.price||1e9)-(b.price||1e9));
+    return `<div class="group"><h3>${esc(k)}<span>${list.length}곳 · <button type="button" class="linkbtn" data-showall="${esc(k)}">지도에 모두 표시</button></span></h3><ul class="mlist">${list.map((n,i)=>noteLi(n).replace('</b>',i===0&&n.price&&list.length>1?' <span class="best">가장 쌈</span></b>':'</b>')).join('')}</ul></div>`;}).join('')
+    :'<p class="muted">아직 메모가 없어요. 지도에서 가게 칸을 누르고 꽃과 가격을 적어보세요.</p>';}
+function memoView(list){document.getElementById('memoMapView').hidden=list;document.getElementById('memoListView').hidden=!list;document.getElementById('mkts').hidden=list;
+  document.getElementById('m-map').setAttribute('aria-pressed',String(!list));document.getElementById('m-list').setAttribute('aria-pressed',String(list));if(list)renderGroups();}
+/* photo: shrink, upload or keep small copy */
+async function shrink(file,max,q){const url=URL.createObjectURL(file);try{const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url;});
+  const s=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+  return {blob:await new Promise(r=>c.toBlob(r,'image/jpeg',q)),data:c.toDataURL('image/jpeg',q)};}finally{URL.revokeObjectURL(url);}}
+async function photoFor(file){if(!file)return {};if(assetsNS){try{const {blob}=await shrink(file,1400,0.82);const r=await assetsNS.upload(blob);if(r&&r.url)return {photo:r.url,photoId:r.id};}catch(e){}}
+  const {data}=await shrink(file,520,0.7);return {photo:data};}
+/* lightbox */
+const LB=document.getElementById('lb');let lbBack=null;
+function openLB(n){const src=safeSrc(n.photo);if(!src)return;lbBack=document.activeElement;LB.querySelector('img').src=src;LB.querySelector('img').alt=n.flower+' 사진';
+  LB.querySelector('.lbcap').textContent=`${n.flower} · ${n.price?won(n.price):'가격 미입력'} · ${MK[n.m].n} ${stallName(n.m,n.stall)}${n.memo?' · '+n.memo:''}`;LB.hidden=false;LB.querySelector('.lbx').focus();}
+function openPhoto(n){const p=PHOTO[n];if(!p)return;lbBack=document.activeElement;const im=LB.querySelector('img');im.src=p.src;im.alt=n+' 사진';
+  LB.querySelector('.lbcap').textContent=`${n} · 참고 사진: ${p.by}, ${p.lic} (Wikimedia Commons)`;LB.hidden=false;LB.querySelector('.lbx').focus();}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fphoto]');if(!b)return;e.preventDefault();e.stopPropagation();openPhoto(b.dataset.fphoto);},true);
+function closeLB(){LB.hidden=true;LB.querySelector('img').removeAttribute('src');if(lbBack)lbBack.focus();}
+LB.addEventListener('click',e=>{if(e.target===LB||e.target.closest('.lbx'))closeLB();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!LB.hidden)closeLB();});
+document.getElementById('m-map').addEventListener('click',()=>memoView(false));
+document.getElementById('m-list').addEventListener('click',()=>memoView(true));
+document.getElementById('mq').addEventListener('input',renderGroups);
+function paintRate(v){const box=document.getElementById('mf-rate');if(!box)return;box.querySelectorAll('label').forEach((l,i)=>l.classList.toggle('on',i<v));document.getElementById('rt-t').textContent=v?RATE[v]:'눌러서 매겨주세요';}
+document.getElementById('v-memo').addEventListener('mouseover',e=>{const l=e.target.closest('#mf-rate label');if(!l)return;const i=[...l.parentNode.querySelectorAll('label')].indexOf(l)+1;paintRate(i);});
+document.getElementById('v-memo').addEventListener('mouseout',e=>{if(!e.target.closest('#mf-rate'))return;const c=document.querySelector('input[name=rate]:checked');paintRate(c?+c.value:0);});
+document.getElementById('v-memo').addEventListener('change',async e=>{if(e.target.name==='rate'){paintRate(+e.target.value);return;}if(e.target.id!=='mf-ph')return;const f=e.target.files[0];const pv=document.getElementById('mf-prev');if(!f){pv.hidden=true;pv.innerHTML='';return;}
+  const u=URL.createObjectURL(f);pv.innerHTML=`<img alt="고른 사진 미리보기" src="${esc(u)}">`;pv.hidden=false;});
+document.getElementById('v-memo').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+  if(d.mkt){curM=d.mkt;sel='A1';renderMarket();}
+  else if(d.stall){sel=d.stall;renderFloor();renderPanel();if(matchMedia('(max-width:860px)').matches)document.getElementById('stallPanel').scrollIntoView({block:'start'});}
+  else if(t.id==='rnb'){const k=K(curM,sel);const v=document.getElementById('rn').value.trim().slice(0,24);if(v)MEMO.names[k]=v;else delete MEMO.names[k];persist();renderFloor();renderPanel();}
+  else if(t.id==='favb'){const k=K(curM,sel);if(MEMO.favs[k])delete MEMO.favs[k];else MEMO.favs[k]=true;persist();renderFloor();renderPanel();}
+  else if(d.photo){const n=MEMO.notes.find(x=>x.id===d.photo);if(n)openLB(n);}
+  else if(d.del){const n=MEMO.notes.find(x=>x.id===d.del);MEMO.notes=MEMO.notes.filter(x=>x.id!==d.del);if(n&&n.photoId&&assetsNS)assetsNS.delete(n.photoId).catch(()=>{});persist();renderFloor();renderPanel();renderGroups();}
+  else if(d.goto){const n=MEMO.notes.find(x=>x.id===d.goto);if(!n)return;curM=n.m;sel=n.stall;memoView(false);renderMarket();renderFloor([n.stall]);document.getElementById('floor').scrollIntoView({block:'start'});}
+  else if(d.showall){const list=MEMO.notes.filter(n=>n.flower===d.showall);const m=(list.find(n=>n.m===curM)||list[0]||{}).m||curM;curM=m;memoView(false);renderMarket();renderFloor(list.filter(n=>n.m===m).map(n=>n.stall));document.getElementById('floor').scrollIntoView({block:'start'});}
+  else if(d.tocart){const n=MEMO.notes.find(x=>x.id===d.tocart);if(!n)return;const f=cart.find(c=>c[0]===n.flower);if(f)f[1]++;else cart.push([n.flower,1]);renderReceiptAll();location.hash='#combo';}
+});
+document.getElementById('v-memo').addEventListener('submit',async e=>{e.preventDefault();const f=document.getElementById('mf-f').value.trim().slice(0,20);if(!f)return;
+  const go=document.getElementById('mf-go'),msg=document.getElementById('mf-msg');const file=document.getElementById('mf-ph').files[0];
+  const p=Math.max(0,Math.round(+document.getElementById('mf-p').value||0));const rt=document.querySelector('input[name=rate]:checked'),sg=document.querySelector('input[name=stage]:checked');const cond=[];const rate=rt?+rt.value:null,stage=sg?sg.value:null;const memo=document.getElementById('mf-n').value.trim().slice(0,60);
+  const at={m:curM,stall:sel};go.disabled=true;if(file)msg.textContent='사진 올리는 중…';
+  let ph={};try{ph=await photoFor(file);}catch(err){msg.textContent='사진을 넣지 못했어요. 메모만 저장할게요.';}
+  MEMO.notes.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),m:at.m,stall:at.stall,flower:f,price:p||null,cond,rate,stage,memo,...ph,at:Date.now()});
+  persist();renderFloor();renderPanel();});
+memoInit();
+
+{const b=document.getElementById('advSound');const mq=matchMedia('(max-width:760px)');const cur=()=>document.getElementById(mq.matches?'adv':'advWide');window.syncAd=()=>{const it=document.getElementById('intro');const show=it&&!it.hidden;const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for(const id of ['adv','advWide']){const v=document.getElementById(id);if(v===cur()&&show&&!red)v.play().catch(()=>{});else v.pause();}};
+  mq.addEventListener('change',()=>{for(const id of ['adv','advWide']){const v=document.getElementById(id);v.muted=true;}b.setAttribute('aria-pressed','false');b.textContent='▶ 소리 켜고 처음부터 보기';syncAd();});
+  b.addEventListener('click',()=>{const v=cur();const on=v.muted;v.muted=!on;b.setAttribute('aria-pressed',String(on));b.textContent=on?'소리 끄기':'▶ 소리 켜고 처음부터 보기';if(on){v.currentTime=0;v.play().catch(()=>{});}});syncAd();}
+document.getElementById('introX').addEventListener('click',()=>{try{localStorage.setItem('bh-intro-off','1');}catch(e){}route();document.getElementById('introBack').focus();});
+document.getElementById('introBack').addEventListener('click',()=>{try{localStorage.removeItem('bh-intro-off');}catch(e){}route();document.getElementById('introX').focus();});
+{const el=document.getElementById('photoCredits');if(el)el.textContent=Object.entries(PHOTO).map(([n,p])=>`${n}: ${p.by}, ${p.lic}`).join(' · ')+'. 모두 Wikimedia Commons에서 가져와 정사각형으로 잘랐어요.';}
+
+/* ---------- 영수증 이미지 ---------- */
+async function receiptPNG(){await document.fonts.ready;const S=2,W=380,PAD=26,MONO='"IBM Plex Mono","IBM Plex Sans KR",monospace',SER='"Noto Serif KR",serif';
+  const t=totals(),d=new Date(),ds=`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`;
+  const lo=Math.round(t.flowers/0.7/1000)*1000,hi=Math.round(t.flowers/0.5/1000)*1000;
+  const ops=[];let y=PAD+8;const L=(txt,o={})=>{ops.push(['t',txt,y,o]);y+=o.h||20;};const R=(a,b,o={})=>{ops.push(['r',a,b,y,o]);y+=o.h||21;};const D=()=>{y+=6;ops.push(['d',y]);y+=14;};
+  L('Bloom Hunt',{font:`700 24px ${SER}`,align:'c',h:30});L(`꽃시장 장보기 예산 영수증 · ${use==='v'?'화병용':'꽃다발'}`,{font:`400 11.5px ${MONO}`,align:'c',h:17,col:'#6b6b6b'});L(`${ds} · 시세 기준일 ${DATA.asof}`,{font:`400 11.5px ${MONO}`,align:'c',h:16,col:'#6b6b6b'});
+  D();R('품목 · 수량','예상 금액',{font:`400 11.5px ${MONO}`,col:'#6b6b6b',h:16});D();
+  if(cart.length)cart.forEach(([n,q])=>{R(`${n} × ${q}단`,won(unitPrice(n)*q));L(`${stems(n,q)?stems(n,q)+' · ':''}1단 ${won(unitPrice(n))}`,{font:`400 11.5px ${MONO}`,col:'#6b6b6b',x:14,h:20});});else L('담은 꽃 없음',{font:`400 12px ${MONO}`,col:'#6b6b6b'});
+  D();R('꽃 소계',won(t.flowers));extras.filter(e=>e.on).forEach(e=>R(e.n,won(e.p)));D();
+  R('예상 합계',won(t.total),{font:`600 19px ${MONO}`,h:28});R('준비할 예산 (±20%)',`${won(Math.round(t.total*0.8/1000)*1000)} ~ ${won(Math.round(t.total*1.2/1000)*1000)}`,{font:`400 11.5px ${MONO}`,col:'#6b6b6b',h:17});
+  D();R('같은 꽃을 꽃집에서 사면',`약 ${won(lo)} ~ ${won(hi)}`,{font:`400 11.5px ${MONO}`,col:'#6b6b6b',h:17});D();
+  ['실제 결제 영수증이 아닌 예상 견적이에요.','꽃값은 양재 경매 평균가 × 1.3 추정이고','가게와 날짜마다 달라요.'].forEach(x=>L(x,{font:`400 11px ${MONO}`,align:'c',col:'#6b6b6b',h:16}));
+  y+=8;L(code().toUpperCase(),{font:`600 12px ${MONO}`,align:'c',h:18});L('Bloom Hunt · 꽃시장, 장보듯 가볍게',{font:`400 10.5px ${MONO}`,align:'c',col:'#ec5f8e',h:16});
+  const H=y+PAD+14,c=document.createElement('canvas');c.width=W*S;c.height=H*S;const x=c.getContext('2d');x.scale(S,S);
+  x.fillStyle='#f1f1ef';x.fillRect(0,0,W,H);
+  // paper with zigzag bottom
+  const pw=W-24,px=12,ph=H-24;x.save();x.shadowColor='rgba(0,0,0,.10)';x.shadowBlur=14;x.shadowOffsetY=4;x.beginPath();x.moveTo(px,12);x.lineTo(px+pw,12);
+  const zz=10,n=Math.floor(pw/zz);x.lineTo(px+pw,12+ph);for(let i=0;i<=n;i++)x.lineTo(px+pw-i*(pw/n),12+ph-(i%2?0:7));x.closePath();x.fillStyle='#fbfbfa';x.fill();x.restore();
+  x.textBaseline='alphabetic';const left=px+PAD-12,right=px+pw-PAD+12;
+  for(const o of ops){if(o[0]==='d'){x.strokeStyle='#9a9a98';x.setLineDash([3,3]);x.lineWidth=1;x.beginPath();x.moveTo(left,o[1]);x.lineTo(right,o[1]);x.stroke();x.setLineDash([]);continue;}
+    if(o[0]==='t'){const [,txt,yy,op]=o;x.font=op.font||`400 13px ${MONO}`;x.fillStyle=op.col||'#0c0c0c';x.textAlign=op.align==='c'?'center':'left';x.fillText(txt,op.align==='c'?W/2:left+(op.x||0),yy+12);}
+    else{const [,a,b,yy,op]=o;x.font=op.font||`400 13.5px ${MONO}`;x.fillStyle=op.col||'#0c0c0c';x.textAlign='left';x.fillText(a,left,yy+13);x.textAlign='right';x.fillText(b,right,yy+13);}}
+  return new Promise(r=>c.toBlob(b=>r({blob:b,url:c.toDataURL('image/png')}),'image/png'));}
+let dlNS;(async()=>{try{dlNS=window.claude?await claude.use('downloads'):null;}catch(e){dlNS=null;}})();
+function showImgBox(url,cap){const b=document.getElementById('imgbox');document.getElementById('imgboxImg').src=url;document.getElementById('imgboxCap').textContent=cap;b.hidden=false;document.getElementById('imgboxX').focus();}
+document.getElementById('imgbox').addEventListener('click',e=>{if(e.target.id==='imgbox'||e.target.closest('#imgboxX')){document.getElementById('imgbox').hidden=true;document.getElementById('saveImg').focus();}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('imgbox').hidden)document.getElementById('imgbox').hidden=true;});
+document.getElementById('saveImg').addEventListener('click',async()=>{const msg=document.getElementById('shareMsg'),btn=document.getElementById('saveImg');btn.disabled=true;
+  try{const {blob,url}=await receiptPNG();const d=new Date();const fn=`bloomhunt-receipt-${d.getMonth()+1}${String(d.getDate()).padStart(2,'0')}.png`;
+    if(dlNS){try{await dlNS.save({filename:fn,data:blob});msg.textContent='영수증 이미지를 저장했어요.';}catch(err){if(err&&err.code==='declined'){msg.textContent='저장을 취소했어요.';}else{showImgBox(url,'이 화면에서는 바로 저장이 안 돼요. 이미지를 길게 누르거나 오른쪽 클릭해서 저장하세요.');}}}
+    else if(!window.claude){const u=URL.createObjectURL(blob);const l=document.createElement('a');l.href=u;l.download=fn;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);msg.textContent='영수증 이미지를 저장했어요. 저장이 안 됐다면 다시 눌러주세요.';if(/iPhone|iPad|Android/i.test(navigator.userAgent))showImgBox(url,'저장이 안 되면 이미지를 길게 눌러 저장하세요.');}
+    else showImgBox(url,'이미지를 길게 누르거나 오른쪽 클릭해서 저장하세요.');
+  }catch(e){msg.textContent='이미지를 만들지 못했어요. 글로 복사를 이용해주세요.';}finally{btn.disabled=false;}});
+
+window.addEventListener('hashchange',route);
+addSel();renderPresets();renderExtras();renderReceiptAll();route();
+}
+</script>
+</body>
+</html>
