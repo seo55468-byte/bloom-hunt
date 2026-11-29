@@ -103,7 +103,7 @@ footer a{color:var(--ink)}
 .lab{font-size:14px;font-weight:600;margin:0 0 10px}
 .builder .chips{margin:0 0 28px}
 .addrow{display:flex;gap:8px;margin-bottom:14px}
-.addrow select{font:inherit;font-size:16px;min-height:44px;flex:1;max-width:340px;padding:8px 10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
+.addrow select,.addrow input{font:inherit;font-size:16px;min-height:44px;flex:1;max-width:340px;padding:8px 10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
 .btn{font:inherit;font-size:15px;min-height:44px;padding:8px 18px;border:1px solid var(--ink);border-radius:4px;background:var(--ink);color:var(--bg);cursor:pointer}
 .btn.ghost{background:var(--bg);color:var(--ink)}
 .items{list-style:none;margin:0 0 10px;padding:0;border-top:1px solid var(--line)}
@@ -317,7 +317,8 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}.btn.ghost{bac
       <h3 class="lab">추천 조합으로 시작하기</h3>
       <div class="chips" id="presets"></div>
       <h3 class="lab">꽃 추가하기</h3>
-      <div class="addrow"><label for="addf" class="sr">꽃</label><select id="addf"></select><button type="button" class="btn" id="addb">담기</button></div>
+      <div class="addrow"><label for="addf" class="sr">꽃 이름</label><input id="addf" type="search" list="addf-dl" placeholder="꽃 이름 검색 (예: 작약, 왁스플라워)" autocomplete="off"><datalist id="addf-dl"></datalist><button type="button" class="btn" id="addb">담기</button></div>
+      <p class="small muted" id="addMsg" aria-live="polite" style="margin:6px 0 0"></p>
       <ul class="items" id="items"></ul>
       <p class="hintline" id="balance"></p>
       <h3 class="lab" id="exLab">포장과 부자재 <span class="muted small">금액은 고칠 수 있어요</span></h3>
@@ -522,7 +523,7 @@ function showFlower(n){
    kv([[`작년 ${MON}월 경매 평균 (1단)`,pm?won(pm):'거래 거의 없음'],['꽃시장 예상가',pm?`약 ${won(mkt(pm))}`:'-'],[monthsOf(n)?'제철':'경매에 나온 달',seasonLbl]])+
    (c?`<p class="small">${esc(c[3])}</p>`:'')+chart(n)+
    `<p class="small muted">${pm?`최근 2주 시세는 따로 모으지 않은 꽃이라 작년 같은 달 양재 경매 평균으로 보여줘요. 올해 가격과 다를 수 있어요.`:`작년 ${MON}월엔 양재 경매에 거의 나오지 않았어요. 지금은 꽃시장에서 구하기 어려울 수 있어요.`}</p>`+
-   `<button type="button" class="btn ghost" data-tomemo="${esc(n)}">찜하기</button>`;
+   `<div class="share" style="margin-top:8px">${unitPrice(n)?`<button type="button" class="btn" data-addr="${esc(n)}">영수증에 담기</button>`:''}<button type="button" class="btn ghost" data-tomemo="${esc(n)}">찜하기</button></div>`;
 }
 function showFlowerOld(n){
   const el=document.getElementById('fres'),x=byName[n],c=CATALOG[n];
@@ -536,7 +537,7 @@ function showFlowerOld(n){
     el.innerHTML=head(c[0],c[1])+kv([['제철',ss],['쓰임',c[0]],...(sa?[[`${sa.per} 경매 평균 (1단)`,won(sa.p)],['꽃시장 예상가',`약 ${won(mkt(sa.p))}`]]:[])])+
     `<p class="small">${esc(c[3])}</p>`+(sa?`<p class="small muted">최근 2주는 거래 자료가 부족해서 작년 같은 계절의 양재 경매 평균으로 대신 보여줘요. 올해 가격과 다를 수 있어요.</p>`:
     `<p class="small muted">양재 경매에서 거래가 적어 아직 시세 자료를 넣지 못했어요. 꽃시장에서 가격을 물어보면 찜한 꽃에 적어두세요.</p>`)+
-    `<button type="button" class="btn ghost" data-tomemo="${esc(n)}">찜하기</button>`;
+    `<div class="share" style="margin-top:8px">${unitPrice(n)?`<button type="button" class="btn" data-addr="${esc(n)}">영수증에 담기</button>`:''}<button type="button" class="btn ghost" data-tomemo="${esc(n)}">찜하기</button></div>`;
   }
 }
 function flowerSearch(raw){
@@ -574,17 +575,19 @@ const PRESETS=[
  {n:'크리스마스',it:[['장미',2],['히페리쿰',1],['편백',1]]}
 ];
 let cart=[['장미',3]], extras=EXTRAS.b.map(e=>({...e}));
-const unitPrice=n=>byName[n].market;
+const priceInfo=n=>{if(byName[n])return {p:byName[n].market,src:'최근 2주 시세'};const a=AUC[n];if(a&&a[MON-1])return {p:mkt(a[MON-1]),src:`작년 ${MON}월 경매 평균`};if(a){const v=a.filter(Boolean);if(v.length)return {p:mkt(v.reduce((x,y)=>x+y,0)/v.length),src:'작년 연평균'};}return {p:0,src:'시세 없음'};};
+const unitPrice=n=>priceInfo(n).p;
+const roleOf=n=>byName[n]?byName[n].role:(CATALOG[n]?CATALOG[n][0]:'기타');
 function stems(n,q){return PER[n]?`약 ${PER[n]*q}송이`:'';}
-function addSel(){document.getElementById('addf').innerHTML=rows.map(x=>`<option value="${esc(x.name)}">${esc(x.name)} · ${esc(x.role)} · 1단 ${won(x.market)}</option>`).join('');}
+function addSel(){document.getElementById('addf-dl').innerHTML=ALLN.map(n=>`<option value="${esc(n)}">${esc(roleOf(n))} · 1단 ${unitPrice(n)?won(unitPrice(n)):'시세 없음'}</option>`).join('');}
 function renderPresets(){document.getElementById('presets').innerHTML=PRESETS.map((p,i)=>`<button type="button" data-preset="${i}">${esc(p.n)}</button>`).join('');}
 function renderItems(){
   const ul=document.getElementById('items');
-  ul.innerHTML=cart.length?cart.map(([n,q],i)=>{const x=byName[n];return `<li><div class="nm"><b>${fname(n)}</b><span>${esc(x.role)} · ${stems(n,q)||'1단 기준'} · 시세 ${LBL[x.level][0]}</span></div>
+  ul.innerHTML=cart.length?cart.map(([n,q],i)=>{const x=byName[n],pi=priceInfo(n);return `<li><div class="nm"><b>${fname(n)}</b><span>${esc(roleOf(n))} · ${stems(n,q)||'1단 기준'} · ${x?'시세 '+LBL[x.level][0]:esc(pi.src)}</span></div>
     <div class="step"><button type="button" data-dec="${i}" aria-label="${esc(n)} 한 단 빼기">−</button><output>${q}단</output><button type="button" data-inc="${i}" aria-label="${esc(n)} 한 단 더하기">+</button></div>
-    <span class="pr">${won(unitPrice(n)*q)}</span><button type="button" class="x" data-rm="${i}">빼기</button></li>`;}).join(''):'<li class="empty">아직 담은 꽃이 없어요. 추천 조합을 누르거나 꽃을 추가해보세요.</li>';
-  const roles=new Set(cart.map(([n])=>byName[n].role));
-  const dear=cart.filter(([n])=>byName[n].level==='hi').map(([n])=>n);
+    <span class="pr">${unitPrice(n)?won(unitPrice(n)*q):'가격 미정'}</span><button type="button" class="x" data-rm="${i}">빼기</button></li>`;}).join(''):'<li class="empty">아직 담은 꽃이 없어요. 추천 조합을 누르거나 꽃을 추가해보세요.</li>';
+  const roles=new Set(cart.map(([n])=>roleOf(n)));
+  const dear=cart.filter(([n])=>byName[n]&&byName[n].level==='hi').map(([n])=>n);
   const tips=[];
   if(cart.length&&!roles.has('메인'))tips.push('메인 꽃이 없어요. 장미나 거베라처럼 주인공 꽃을 하나 넣어보세요.');
   if(cart.length&&!roles.has('그린')&&!roles.has('필러'))tips.push('사이를 채울 안개꽃이나 유칼립투스를 1단 더하면 훨씬 풍성해 보여요.');
@@ -597,8 +600,8 @@ function setUse(u,keepEx){use=u;if(!keepEx)extras=EXTRAS[u].map(e=>({...e}));
   document.getElementById('exLab').firstChild.textContent=u==='v'?'화병 준비물 ':'포장과 부자재 ';}
 function renderExtras(){document.getElementById('extras').innerHTML=extras.map((e,i)=>`<label><input type="checkbox" data-ex="${i}" ${e.on?'checked':''}><span>${esc(e.n)}</span><input type="number" min="0" step="500" value="${e.p}" data-ep="${i}" aria-label="${esc(e.n)} 금액"></label>`).join('');}
 function totals(){const flowers=cart.reduce((a,[n,q])=>a+unitPrice(n)*q,0);const ex=extras.filter(e=>e.on).reduce((a,e)=>a+e.p,0);return {flowers,ex,total:flowers+ex};}
-function code(){const f=cart.map(([n,q])=>String.fromCharCode(97+NAMES.indexOf(n))+q).join('');const e=extras.map(x=>x.on?1:0).join('');return 'r-'+(f||'0')+'-'+e+(use==='v'?'-v':'');}
-function decode(h){const m=/^#r-([a-z0-9]*)-([01]{4})(-v)?$/.exec(h);if(!m)return false;setUse(m[3]?'v':'b');const c=[];const re=/([a-z])(\d{1,2})/g;let t;while((t=re.exec(m[1]))){const n=NAMES[t[1].charCodeAt(0)-97];const q=Math.min(20,+t[2]);if(n&&q>0)c.push([n,q]);}
+function code(){const f=cart.map(([n,q])=>{const i=NAMES.indexOf(n);return (i>=0?String.fromCharCode(97+i):'z'+ALLN.indexOf(n).toString(36).padStart(2,'0'))+q;}).join('');const e=extras.map(x=>x.on?1:0).join('');return 'r-'+(f||'0')+'-'+e+(use==='v'?'-v':'');}
+function decode(h){const m=/^#r-([a-z0-9]*)-([01]{4})(-v)?$/.exec(h);if(!m)return false;setUse(m[3]?'v':'b');const c=[];const re=/(z[0-9a-z]{2}|[a-t])(\d{1,2})/g;let t;while((t=re.exec(m[1]))){const n=t[1][0]==='z'?ALLN[parseInt(t[1].slice(1),36)]:NAMES[t[1].charCodeAt(0)-97];const q=Math.min(20,+t[2]);if(n&&q>0)c.push([n,q]);}
   cart=c;m[2].split('').forEach((v,i)=>extras[i].on=v==='1');return true;}
 function renderReceipt(){
   const t=totals(),d=new Date(),ds=`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`;
@@ -626,7 +629,12 @@ async function copy(txt,okMsg){const msg=document.getElementById('shareMsg'),box
   try{await navigator.clipboard.writeText(txt);msg.textContent=okMsg;box.hidden=true;}catch(e){box.hidden=false;box.value=txt;box.focus();box.select();msg.textContent='자동 복사가 막혀 있어요. 아래 내용을 길게 눌러 복사하세요.';}}
 document.getElementById('copyLink').addEventListener('click',()=>copy(shareUrl(),'링크를 복사했어요. 받는 사람이 열면 같은 영수증이 보여요.'));
 document.getElementById('copyText').addEventListener('click',()=>copy(receiptText(),'영수증 내용을 글로 복사했어요. 메신저에 붙여넣으세요.'));
-document.getElementById('addb').addEventListener('click',()=>{const n=document.getElementById('addf').value;const f=cart.find(c=>c[0]===n);if(f)f[1]=Math.min(20,f[1]+1);else cart.push([n,1]);renderReceiptAll();});
+function addFlower(){const inp=document.getElementById('addf'),msg=document.getElementById('addMsg');const raw=inp.value.replace(/\s/g,'');if(!raw){msg.textContent='꽃 이름을 입력해주세요.';inp.focus();return;}
+  let n=ALIAS[raw]||raw;if(!ALLN.includes(n)){const hits=ALLN.filter(a=>a.includes(n));if(hits.length===1)n=hits[0];else{msg.textContent=hits.length?`이 중에서 골라주세요: ${hits.slice(0,6).join(', ')}`:'목록에 없는 꽃이에요. 다른 이름으로 찾아보세요.';return;}}
+  const f=cart.find(c=>c[0]===n);if(f)f[1]=Math.min(20,f[1]+1);else cart.push([n,1]);const pi=priceInfo(n);
+  msg.textContent=`${n} 1단을 담았어요 · ${pi.p?won(pi.p)+' ('+pi.src+')':'시세가 없어 가격은 비워둘게요'}`;inp.value='';renderReceiptAll();}
+document.getElementById('addb').addEventListener('click',addFlower);
+document.getElementById('addf').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addFlower();}});
 document.getElementById('v-receipt').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
   if(d.preset!=null){const p=PRESETS[+d.preset];cart=p.it.map(x=>x.slice());if((p.u||'b')!==use){setUse(p.u||'b');renderExtras();}}
   else if(t.id==='u-b'||t.id==='u-v'){const u=t.id==='u-v'?'v':'b';if(u===use)return;setUse(u);renderExtras();}
@@ -718,7 +726,7 @@ function noteLi(n){const x=byName[n.flower];const ref=x?x.market:null;const ph=s
   const cmp=n.price&&ref?` · 경매 기준 예상가 ${won(ref)}보다 ${n.price>ref*1.1?'비쌈':n.price<ref*0.9?'쌈':'비슷'}`:'';
   const th=ph?`<button type="button" class="thumb" data-photo="${esc(n.id)}" aria-label="${esc(n.flower)} 사진 크게 보기"><img src="${esc(ph)}" alt="" loading="lazy"></button>`:PHOTO[n.flower]?`<button type="button" class="thumb stock" data-fphoto="${esc(n.flower)}" aria-label="${esc(n.flower)} 참고 사진 보기"><img src="${PHOTO[n.flower].src}" alt="" loading="lazy"></button>`:`<span class="thumb none" aria-hidden="true">${esc([...n.flower][0]||'꽃')}</span>`;
   return `<li>${th}<b>${fname(n.flower)}</b><span class="p">${n.price?won(n.price):'가격 미입력'}</span><span class="meta">${n.rate?flowers(n.rate)+' ':''}${esc(MK[n.m].n)} · ${esc(stallName(n.m,n.stall))}${condText(n)?' · '+esc(condText(n)):''}${!n.rate&&!condText(n)?' · 상태 미입력':''}${n.memo?' · '+esc(n.memo):''}${cmp}</span>
-  <span class="acts">${x?`<button type="button" class="linkbtn" data-tocart="${esc(n.id)}">영수증에 담기</button>`:''}<button type="button" class="linkbtn" data-goto="${esc(n.id)}">지도에서 보기</button><button type="button" class="linkbtn" data-del="${esc(n.id)}">삭제</button></span></li>`;}
+  <span class="acts">${ALLN.includes(n.flower)?`<button type="button" class="linkbtn" data-tocart="${esc(n.id)}">영수증에 담기</button>`:''}<button type="button" class="linkbtn" data-goto="${esc(n.id)}">지도에서 보기</button><button type="button" class="linkbtn" data-del="${esc(n.id)}">삭제</button></span></li>`;}
 function renderGroups(){
   const q=(document.getElementById('mq').value||'').trim();const g={};
   MEMO.notes.filter(n=>!q||n.flower.includes(q)).forEach(n=>{(g[n.flower]=g[n.flower]||[]).push(n);});
