@@ -303,7 +303,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}.btn.ghost{bac
   <div id="h-receipt"><h1>꽃 조합을 고르면 <em>예산 영수증</em>이 나와요</h1>
   <p class="muted">꽃다발로 선물할 꽃이든 집 화병에 꽂을 꽃이든, 꽃시장 가기 전에 무엇을 몇 단 살지, 얼마쯤 들지 미리 정해두세요. 영수증은 링크로 친구에게 보낼 수 있어요.</p></div>
   <div id="h-memo" hidden><h1>마음에 든 꽃, <em>찜해두고</em> 비교해요</h1>
-  <p class="muted">고속터미널, 양재, 남대문, 종로 꽃시장을 돌면서 가게마다 꽃 · 가격 · 상태 · 사진을 남겨두세요. 다 돌고 나면 꽃별로 모아서 비교하고, 지도에서 그 가게를 바로 찾을 수 있어요.</p></div>
+  <p class="muted">양재, 고속터미널, 남대문, 종로 꽃시장을 돌면서 가게마다 꽃 · 가격 · 상태 · 사진을 남겨두세요. 다 돌고 나면 꽃별로 모아서 비교하고, 지도에서 그 가게를 바로 찾을 수 있어요.</p></div>
   <div id="h-check" hidden><button type="button" class="linkbtn" id="introBack" hidden>▶ 소개 영상 다시 보기</button><h1>찾는 꽃이 <em>지금 얼마</em>인지부터</h1>
   <p class="muted">꽃 이름으로 시세를 찾고, 이번 달 제철인 꽃과 평소보다 싼 꽃을 확인하세요. 꽃 이름을 누르면 사진이 떠요. <span id="asof"></span></p></div>
 </header>
@@ -358,7 +358,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}.btn.ghost{bac
     <div class="seg" role="group" aria-label="보기"><button type="button" id="m-map" aria-pressed="true">가게 지도</button><button type="button" id="m-list" aria-pressed="false">꽃별로 모아보기</button></div>
     <p class="small muted" id="syncMsg">메모를 불러오는 중…</p>
   </div>
-  <div class="seg mkts" id="mkts" role="group" aria-label="꽃시장"><button type="button" data-mkt="goter" aria-pressed="true">고속터미널</button><button type="button" data-mkt="yangjae" aria-pressed="false">양재</button><button type="button" data-mkt="namdaemun" aria-pressed="false">남대문</button><button type="button" data-mkt="jongno" aria-pressed="false">종로</button></div>
+  <div class="seg mkts" id="mkts" role="group" aria-label="꽃시장"><button type="button" data-mkt="yangjae" aria-pressed="true">양재</button><button type="button" data-mkt="goter" aria-pressed="false">고속터미널</button><button type="button" data-mkt="namdaemun" aria-pressed="false">남대문</button><button type="button" data-mkt="jongno" aria-pressed="false">종로</button></div>
   <div class="mgrid" id="memoMapView">
     <div>
       <div class="floor" id="floor" aria-label="고속터미널 꽃도매상가 3층 예시 배치도"></div>
@@ -666,7 +666,7 @@ const FLW='<svg viewBox="0 0 24 24" aria-hidden="true"><g>'+[0,72,144,216,288].m
 const flowers=(r,cls='rv')=>`<span class="${cls}" aria-label="꽃 상태 ${r}점, ${RATE[r]}">${[1,2,3,4,5].map(k=>`<i class="${k<=r?'on':''}">${FLW}</i>`).join('')}</span>`;
 function condText(n){const parts=[];if(n.stage)parts.push(n.stage==='bud'?'봉오리':'활짝');if(!n.rate&&n.cond&&n.cond.length)parts.push(n.cond.map(i=>CONDS[i]).join(', '));return parts.join(' · ');}
 let MEMO={names:{},favs:{},notes:[]};let mdb=null,muid=null,saving=null,assetsNS=null;
-let curM='goter',sel='A1';
+let curM='yangjae',sel='f1:162';
 const K=(m,id)=>m+':'+id;
 function yjStall(id){const f=floorOf('yangjae',id);if(!f)return null;const k=id.split(':')[1];const s=f.st.find(x=>x[0]===k);return s?{f,no:s[1],comp:s[6],ev:s[7]}:null;}
 function stallName(m,id){const u=MEMO.names[K(m,id)];if(u)return u;if(m==='yangjae'&&id.includes(':')){const s=yjStall(id);if(s)return `${s.f.n} ${s.no}호${s.comp?' '+s.comp:''}`;}return (stallsOf(MK[m]).find(x=>x.id===id)||{def:id}).def;}
