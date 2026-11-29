@@ -660,7 +660,7 @@ async function persist(){lsSet();if(!mdb||!muid)return;const doc=mdb.collection(
 async function memoInit(){lsGet();renderMarket();
   const msg=document.getElementById('syncMsg');let done=false;const tm=setTimeout(()=>{if(!done)msg.textContent='이 기기에만 저장돼요.';},10000);
   try{const [db,user,as]=await Promise.all([window.claude?claude.use('db'):null,window.claude?claude.use('user'):null,window.claude?claude.use('assets').catch(()=>null):null]);assetsNS=as||null;
-    if(!db||!user){done=true;clearTimeout(tm);msg.textContent='로그인하지 않아서 이 기기에만 저장돼요.';return;}
+    if(!db||!user){done=true;clearTimeout(tm);msg.textContent=window.claude?'로그인하지 않아서 이 기기에만 저장돼요.':'찜한 꽃은 이 기기의 브라우저에 저장돼요.';return;}
     mdb=db;muid=await user.id();const snap=await db.collection('data/users/'+muid).doc('gotermemo').get();done=true;clearTimeout(tm);
     const d=snap&&(snap.data?snap.data():snap);if(d&&Array.isArray(d.notes)){MEMO=migrate(d);lsSet();}else if(MEMO.notes.length){persist();}
     msg.textContent='내 계정에 저장돼요. 다른 기기에서도 보여요.';renderMarket();renderGroups();
